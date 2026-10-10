@@ -1,0 +1,74 @@
+# Citation metadata for this repository.
+# GitHub renders it as the "Cite this repository" box; Zenodo reads it when a
+# release is archived.  Add each author's ORCID iD as an `orcid:` line once the
+# iDs are to hand, and fill in `doi:` under `identifiers` after the first
+# Zenodo release.
+cff-version: 1.2.0
+title: "Ketamine therapeutic window: a multiscale QSP model"
+message: >-
+  If you use this software, please cite both the software and the accompanying
+  paper listed under preferred-citation.
+type: software
+authors:
+  - given-names: Nitasha
+    family-names: Mishra
+    affiliation: >-
+      Department of Anaesthesiology and Critical Care, All India Institute of
+      Medical Sciences, Bhubaneswar, India
+  - given-names: Abhishek
+    family-names: Anil
+    affiliation: >-
+      Department of Pharmacology, All India Institute of Medical Sciences,
+      Bhubaneswar, India
+  - given-names: Archana
+    family-names: A. S.
+    affiliation: >-
+      Department of Pharmacology, All India Institute of Medical Sciences,
+      Bhubaneswar, India
+  - given-names: Sugali Usha
+    family-names: Keerthy
+    affiliation: >-
+      Department of Anaesthesiology and Critical Care, All India Institute of
+      Medical Sciences, Bhubaneswar, India
+  - given-names: Anand
+    family-names: Srinivasan
+    email: anandsrinivasan@aiimsbhubaneswar.edu.in
+    affiliation: >-
+      Department of Pharmacology, All India Institute of Medical Sciences,
+      Bhubaneswar, India
+repository-code: "https://github.com/indand21/ketamine_therapeutic_window"
+abstract: >-
+  A multiscale quantitative systems pharmacology model of ketamine linking
+  enantiomer-resolved pharmacokinetics to opposing protective and toxic actions
+  at cortical NMDA receptors and to a net injury readout. The injury layer is
+  reduced exactly, so its six unmeasured coefficients enter through four
+  shape-determining quantities, and those are swept exhaustively rather than
+  sampled. Includes the calibration to digitised human concentration-time data,
+  the identifiability analysis, variance-based sensitivity analysis, and every
+  script that regenerates the published results, tables and figures.
+keywords:
+  - quantitative systems pharmacology
+  - parameter identifiability
+  - model reduction
+  - multiscale modelling
+  - pharmacokinetics
+  - ketamine
+  - neuroprotection
+license: MIT
+preferred-citation:
+  type: article
+  title: >-
+    Exact reduction and exhaustive analysis of a non-identifiable
+    pharmacodynamic layer in a multiscale model of ketamine neuroprotection
+  authors:
+    - given-names: Nitasha
+      family-names: Mishra
+    - given-names: Abhishek
+      family-names: Anil
+    - given-names: Archana
+      family-names: A. S.
+    - given-names: Sugali Usha
+      family-names: Keerthy
+    - given-names: Anand
+      family-names: Srinivasan
+  status: submitted

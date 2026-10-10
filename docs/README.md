@@ -15,7 +15,7 @@ QSP ketamine model.
 | `L3b_Parameter_Provenance.md` | Provenance of the NMDA-hypofunction parameters. |
 | `Identifiability.md` | Structural identifiability of the injury layer: which coefficient combinations are estimable, and the critical toxic weight at which the dose-response window appears. |
 | `Risk_Assessment_ToxicArm_AntiCircularity.md` | Risk assessment for the toxic arm, including the anti-circularity protocol used to check that the window is mechanism-driven rather than imposed. |
-| `validation/digitized/` | Concentration-time data digitised from published figures (Hasan 2021; Kamp 2020), with the digitisation method, manifests, and self-checks. |
+| `validation/digitised/` | Concentration-time data digitised from published figures (Hasan 2021; Kamp 2020), with the digitisation method, manifests, and self-checks. |
 
 ## A note on scope
 

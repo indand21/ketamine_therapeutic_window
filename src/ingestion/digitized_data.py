@@ -1,11 +1,11 @@
 """Digitized published concentration-time data for L1 calibration.
 
 Concentration-time curves are loaded at import time from the genuinely
-figure-digitized CSVs in ``docs/validation/digitized/`` (produced by
+figure-digitized CSVs in ``docs/validation/digitised/`` (produced by
 ``scripts/autodigitize.py`` and ``scripts/kamp_digitize.py`` via reproducible
 pixel digitization). This module previously held concentration arrays that were
 *reconstructed* from published PK parameters; those have been replaced with the
-real digitized data. See ``docs/validation/digitized/README.md`` for the
+real digitized data. See ``docs/validation/digitised/README.md`` for the
 digitization method, validation self-checks, and caveats.
 
 Each :class:`DigitizedCurve` includes:
@@ -71,7 +71,7 @@ class DigitizedCurve:
 
 # Repo-root-relative path resolved from this file → cwd-independent.
 _DIGITIZED_DIR = (
-    Path(__file__).resolve().parents[2] / "docs" / "validation" / "digitized"
+    Path(__file__).resolve().parents[2] / "docs" / "validation" / "digitised"
 )
 
 # Molar masses [g/mol] for nmol/mL → ng/mL conversion (Kamp curves).

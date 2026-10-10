@@ -11,9 +11,12 @@ and delivery regimen (bolus vs infusion) shape the balance of benefit and harm.
 > (`docs/L1_Calibration.md`). Several downstream (injury, occupancy, spreading
 > depolarization, and psychotomimetic) coefficients cannot be estimated from
 > available data, so those outputs are in **arbitrary units** and are intended to
-> be read **qualitatively**. `docs/Identifiability.md` states exactly which
-> coefficient combinations are estimable and what the conclusions do and do not
-> depend on. The model is hypothesis-generating, not a source of quantitative
+> be read **qualitatively**. Rather than leave that layer unconstrained, it is
+> reduced exactly: the injury readout is linear in its six unmeasured
+> coefficients, which therefore enter only through four shape-determining
+> quantities, and those four are swept exhaustively. `docs/Identifiability.md`
+> gives the derivation and states which coefficient combinations are estimable
+> and what the conclusions do and do not depend on. The model is hypothesis-generating, not a source of quantitative
 > dosing guidance.
 
 ## Model architecture
@@ -109,9 +112,10 @@ rather than by sampling.
 ### Figure numbering
 
 Figures are numbered in order of first citation, so Fig. 4 is the identifiability
-figure and Fig. 5 the regimen figure. `scripts/make_figures.py` writes them with the
-units and spelling the target journal asks for (mg kg^-1 rather than mg/kg, UK
-spelling).
+figure and Fig. 5 the regimen figure. `scripts/make_figures.py` is the script that
+produced the figures as submitted: UK spelling and negative-index units
+(mg kg^-1 rather than mg/kg), figure parts denoted by lowercase letters, and each
+figure written both under its descriptive stem and as `Fig<N>` / `ESM_Fig<N>`.
 
 ## Tests
 
@@ -125,7 +129,7 @@ machinery.
 
 ## Data
 
-`docs/validation/digitized/` contains concentration-time data digitized from published
+`docs/validation/digitised/` contains concentration-time data digitised from published
 figures (Hasan 2021; Kamp 2020) used for L1 validation and calibration, with the
 digitization method and self-checks documented in that folder's `README.md`.
 
@@ -135,7 +139,7 @@ digitization method and self-checks documented in that folder's `README.md`.
 config/                    L1 parameter reference copy (YAML; config.py is authoritative)
 docs/                      technical specifications, parameter provenance, calibration
                            and identifiability records (see docs/README.md)
-docs/validation/digitized/ digitized published PK data + provenance
+docs/validation/digitised/ digitised published PK data + provenance
 scripts/                   reproduction pipeline (calibration, results, identifiability,
                            sensitivity, goodness of fit, study design, figures)
 src/                       model source (layers L1-L5, PGx, VPop, GSA, validation)
@@ -144,10 +148,12 @@ tests/                     unit and property tests
 
 ## Citation
 
-This code accompanies the manuscript "The delivery regimen, not the dose: a ketamine
-systems pharmacology model tested against independent human pharmacodynamic data"
-(Mishra N, Anil A, Archana AS, Keerthy SU, Srinivasan A), under submission. Please
-cite the publication once available; until then, cite this repository.
+This code accompanies the manuscript "Exact reduction and exhaustive analysis of a
+non-identifiable pharmacodynamic layer in a multiscale model of ketamine
+neuroprotection" (Mishra N, Anil A, Archana AS, Keerthy SU, Srinivasan A), under
+submission. Proposition 1 of that manuscript is derived in `docs/Identifiability.md`
+and evaluated by `scripts/run_identifiability.py`. Please cite the publication once
+available; until then, cite this repository (see `CITATION.cff`).
 
 ## License
 

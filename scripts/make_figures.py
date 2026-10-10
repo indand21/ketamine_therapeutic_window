@@ -5,9 +5,14 @@ formats: PNG for review, LZW-compressed TIFF, and EPS plus SVG as editable
 vector artwork. Transparency is avoided throughout because EPS does not
 support it.
 
-Units and spelling follow the target journal: concentrations in mg l^-1, doses
-in mg kg^-1 (the solidus is avoided), UK spelling. Figures are numbered in order
+Units and spelling follow the manuscript: concentrations in mg l^-1, doses in
+mg kg^-1 (the solidus is avoided), UK spelling. Figures are numbered in order
 of first citation, so Fig. 4 is identifiability and Fig. 5 the regimen.
+
+Figure parts are denoted by lowercase letters, and each figure is written under
+two names: the descriptive stem used throughout this repository, and the
+Fig<N> / ESM_Fig<N> form the publisher asks for.  This is the script that
+produced the figures as submitted.
 
 Run with:  PYTHONPATH=. python scripts/make_figures.py
 """
@@ -90,18 +95,31 @@ def group_by(table, key):
     return {k: {c: table[c][np.array(v)] for c in table} for k, v in idx.items()}
 
 
+# The publisher names figure files "Fig" plus the figure number; the descriptive
+# stems are kept as well, because the scripts and the documentation use them.
+SUBMISSION_NAME = {"fig1_schematic": "Fig1", "fig2_pk_calibration": "Fig2",
+                   "fig3_window": "Fig3", "fig4_identifiability": "Fig4",
+                   "fig5_regimen_podcast": "Fig5",
+                   "figS1_vpop_cyp2b6": "ESM_Fig1", "figS2_sobol": "ESM_Fig2"}
+
+
 def save(fig, stem):
     fig.savefig(FIGDIR / f"{stem}.png", dpi=300)
     fig.savefig(FIGDIR / f"{stem}.tiff", dpi=600,
                 pil_kwargs={"compression": "tiff_lzw"})
     fig.savefig(FIGDIR / f"{stem}.eps", format="eps")
     fig.savefig(FIGDIR / f"{stem}.svg", format="svg")
+    name = SUBMISSION_NAME[stem]
+    fig.savefig(FIGDIR / f"{name}.eps", format="eps")
+    fig.savefig(FIGDIR / f"{name}.tiff", dpi=600,
+                pil_kwargs={"compression": "tiff_lzw"})
     plt.close(fig)
-    print(f"  saved {stem} (png, tiff, eps, svg)")
+    print(f"  saved {stem} and {name} (png, tiff, eps, svg)")
 
 
 def panel_label(ax, letter, title):
-    ax.set_title(f"{letter}  {title}", loc="left", fontsize=9)
+    # figure parts are denoted by lowercase letters
+    ax.set_title(f"{letter.lower()}  {title}", loc="left", fontsize=9)
 
 
 # ---------------------------------------------------------------------------

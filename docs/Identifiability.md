@@ -3,6 +3,17 @@
 Produced by `scripts/run_identifiability.py`; raw output in
 `results/identifiability.json`.
 
+**Correspondence with the manuscript.** This document is the working record of
+the result stated formally as **Proposition 1** in the manuscript, whose proof
+is the argument of Sect. 2 below. The three corollaries drawn there are the
+three consequences in Sect. 3: exact confounding of `gamma` with `g_gain`,
+scale invariance under `alpha`, and exhaustive enumeration in place of sampling.
+The two structural conditions under which the argument holds — that the
+unmeasured coefficients do not feed back into the states driving the output
+(the premise opening Sect. 2), and that the output is linear in some of them —
+are stated in general form in Sect. 2.3.4 of the manuscript; Sect. 6 below
+records what the result does not establish.
+
 ---
 
 ## 1. The problem
