@@ -14,9 +14,14 @@ and delivery regimen (bolus vs infusion) shape the balance of benefit and harm.
 > be read **qualitatively**. Rather than leave that layer unconstrained, it is
 > reduced exactly: the injury readout is linear in its six unmeasured
 > coefficients, which therefore enter only through four shape-determining
-> quantities, and those four are swept exhaustively. `docs/Identifiability.md`
-> gives the derivation and states which coefficient combinations are estimable
-> and what the conclusions do and do not depend on. The model is hypothesis-generating, not a source of quantitative
+> quantities. Those four are swept on a grid, and two further results decide the
+> continuum between its points: the ordering of two dose-matched regimens is
+> affine in two of them and so is settled at the corners of a rectangle, and the
+> toxic weight at which a dose optimum appears is available in closed form.
+> `docs/Identifiability.md` gives the derivations and states which coefficient
+> combinations are estimable and what the conclusions do and do not depend on.
+> `scripts/run_structural_sensitivity.py` then varies the functional forms
+> themselves, since nothing in a coefficient-level result speaks to those. The model is hypothesis-generating, not a source of quantitative
 > dosing guidance.
 
 ## Model architecture
@@ -78,6 +83,33 @@ PYTHONPATH=. python scripts/run_prospective_design.py
 PYTHONPATH=. python scripts/make_figures.py
 ```
 
+Six further analyses were added in revision. Each reads the published parameters
+and recomputes; none alters the model, so the files above are reproduced
+unchanged when they are run:
+
+```bash
+# Propositions 2 and 3: the regimen ordering certified over the continuous
+# coefficient box, and the critical toxic weight in closed form
+PYTHONPATH=. python scripts/run_certification.py
+
+# the same conclusions under five changes of structure (horizon, toxic exponent,
+# glutamate-gated occupancy, interneuron selectivity, protective law)
+PYTHONPATH=. python scripts/run_structural_sensitivity.py
+
+# doses within 10% of the minimum versus doses that beat no drug at all
+PYTHONPATH=. python scripts/run_window_definitions.py
+
+# the sensitivity analysis on one seeded design, with bootstrap intervals and
+# the interaction share computed as 1 - sum(S1)   (slow: ~3 h on 10 workers)
+PYTHONPATH=. python scripts/run_sobol_convergence.py
+
+# what the calibration's penalty weight was selected on, and what it costs
+PYTHONPATH=. python scripts/run_penalty_weight_sweep.py
+
+# why the psychotomimetic overlay cannot identify the toxic parameters
+PYTHONPATH=. python scripts/run_observation_identifiability.py
+```
+
 The model's predictions are then tested against human pharmacodynamic estimates that
 took no part in building it (Olofsen et al., Anesthesiology 2022;136:792-801, from the
 same volunteers that supplied the calibration data). These run on the model as it
@@ -123,9 +155,11 @@ figure written both under its descriptive stem and as `Fig<N>` / `ESM_Fig<N>`.
 PYTHONPATH=. python -m pytest
 ```
 
-The suite (141 tests) covers mass conservation, numerical stability, each model
-layer, PK validation, calibration, and the virtual-population / sensitivity
-machinery.
+The suite covers mass conservation, numerical stability, each model layer, PK
+validation, calibration, and the virtual-population and sensitivity machinery.
+`tests/test_published_claims.py` is the one to keep green: it asserts the claims
+the manuscript makes, including Proposition 1 against full integration and the
+vertex bound of Proposition 2 against brute force over a dense interior grid.
 
 ## Data
 
@@ -148,11 +182,12 @@ tests/                     unit and property tests
 
 ## Citation
 
-This code accompanies the manuscript "Exact reduction and exhaustive analysis of a
-non-identifiable pharmacodynamic layer in a multiscale model of ketamine
-neuroprotection" (Mishra N, Anil A, Archana AS, Keerthy SU, Srinivasan A), under
-submission. Proposition 1 of that manuscript is derived in `docs/Identifiability.md`
-and evaluated by `scripts/run_identifiability.py`. Please cite the publication once
+This code accompanies the manuscript "An exact reduction certifies conclusions over
+unmeasurable parameters in a multiscale ketamine model" (Mishra N, Anil A,
+Archana AS, Keerthy SU, Srinivasan A), under review at npj Systems Biology and
+Applications. Propositions 1 to 3 of that manuscript are derived in
+`docs/Identifiability.md` and evaluated by `scripts/run_identifiability.py` and
+`scripts/run_certification.py`. Please cite the publication once
 available; until then, cite this repository (see `CITATION.cff`).
 
 ## License

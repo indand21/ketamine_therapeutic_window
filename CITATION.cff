@@ -58,8 +58,8 @@ license: MIT
 preferred-citation:
   type: article
   title: >-
-    Exact reduction and exhaustive analysis of a non-identifiable
-    pharmacodynamic layer in a multiscale model of ketamine neuroprotection
+    An exact reduction certifies conclusions over unmeasurable parameters in a
+    multiscale ketamine model
   authors:
     - given-names: Nitasha
       family-names: Mishra
@@ -71,4 +71,5 @@ preferred-citation:
       family-names: Keerthy
     - given-names: Anand
       family-names: Srinivasan
+  journal: npj Systems Biology and Applications
   status: submitted

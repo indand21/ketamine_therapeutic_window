@@ -79,7 +79,9 @@ only on `beta/alpha`, `Gamma/alpha`, `theta`, and `kappa`.
 
 **The coefficient space can be swept, not sampled.** Because P, Q, and R do not
 depend on the coefficients, they are computed once per dose and per (kappa,
-theta) and every combination is then evaluated at negligible cost.
+theta) and every combination is then evaluated at negligible cost. A sweep is
+still only a statement about the points swept; Sect. 4a is what takes the
+analysis off the grid.
 
 ## 4. What the window requires
 
@@ -100,24 +102,82 @@ Gamma/alpha):
 The transition is a **boundary, not a gradual fade**. This makes the earlier
 framing ("a window appeared in 299 of 300 parameterisations") less informative
 than it looked: 299 out of 300 was a property of the box that happened to be
-sampled, not of the model.
+sampled, not of the model. The same caution applies to the counts in the table
+above, which are properties of the grid; the statements that survive it are in
+Sect. 4a.
 
-The bolus-versus-infusion ordering is the more robust result of the two. It held
-in **every** coefficient set examined, including those in which no window exists
-at all, so it does not depend on the window existing.
+## 4a. Off the grid: Propositions 2 and 3
 
-## 5. Why the condition is not arbitrary
+Produced by `scripts/run_certification.py`; raw output in
+`results/certification.json`. Both results exploit the same linearity as
+Proposition 1, and both were added after two referees pointed out that a grid
+decides nothing between its points.
 
-`Gamma` exceeding its critical value is the formal statement that
-N-methyl-D-aspartate receptor antagonists are neurotoxic at sufficient exposure.
-That proposition is not in serious doubt: it is the Olney lesion, reproduced
-across species and compounds for more than three decades. The window in this
-model is therefore a quantified consequence of an independently established fact
-about the drug class, not a free parameter tuned until a window appeared.
+**Proposition 2 (regimen ordering).** For two regimens at a matched dose the
+difference in normalised injury is `dJ = dP - a dQ + b dR` with `a = beta/alpha`
+and `b = Gamma/alpha`, affine in `(a, b)`, so its minimum over a rectangle is
+attained at a vertex. Four evaluations per `(kappa, theta)` pair therefore decide
+the whole rectangle: 2 108 evaluations in place of 932 263, and a statement about
+the continuum rather than a count. In `kappa` and `theta` the basis integrals are
+integrals of known functions with bounded derivatives, so evaluating on a fine
+one-dimensional grid and subtracting `L h / 2` closes the gaps there too.
 
-What the value of `Gamma` determines is **where** the upper limit falls, not
-**whether** there is one. That is the quantity a prospective study would measure
-(see `scripts/run_prospective_design.py`).
+| Comparison at 0.5 mg/kg | Vertex minimum | Certified lower bound | Certified up to |
+|---|---|---|---|
+| bolus vs 40 min | 0.196 | 0.194 | 0.95 mg/kg |
+| bolus vs 2 h | 0.401 | 0.399 | 1.5 mg/kg |
+| bolus vs 4 h | 0.515 | 0.513 | 2.0 mg/kg |
+| bolus vs 8 h | 0.587 | 0.585 | 3.0 mg/kg, the highest simulated |
+
+The last column is the finding the grid count had concealed. Above those doses
+the certificate fails, because a long infusion holds interneuron occupancy above
+a *low* threshold for longer than a bolus does, so at the bottom of the theta
+range the bolus no longer has the larger toxic integral. The earlier claim that
+the bolus was worse "in 100% of all 932 263 sets" was true of those points and
+is not true of the box.
+
+**Proposition 3 (the critical weight in closed form).** On the dose grid each
+`J_k(b) = A_k + b R_k` is affine in `b`, so the set of toxic weights giving an
+interior optimum is exactly a half-line whose endpoint is
+
+```
+b* = max over the two conditions of  min_k (rho A_k - A_K) / (R_K - rho R_k)
+```
+
+with `rho = 1.05`. Three consequences: the boundary is exact rather than
+bracketed; a window once present cannot disappear as `Gamma` rises, which the
+sweep could only report as the absence of a counterexample; and each term is
+affine in `a`, so `b*` is concave and piecewise linear in `a` and its exact range
+over a continuous interval of `a` follows from its breakpoints.
+
+| Quantity | Value |
+|---|---|
+| Critical Gamma/alpha at the nominal coefficients | 47.4 |
+| Range over the continuous interval of beta/alpha, at every (kappa, theta) | 20.8 to 122.8 |
+| Median over the grid of triples | 49.6 |
+| Agreement with the grid classification | 1 581 of 1 581 vectors |
+| Unchanged when the (kappa, theta) grid is refined fourfold | yes, to 3 s.f. |
+| On a time grid eight times finer | 47.6, range 20.9 to 122.6 |
+
+## 5. What the critical value does and does not rest on
+
+An earlier version of this document, and of the manuscript, said that `Gamma`
+exceeding its critical value "is the formal statement that N-methyl-D-aspartate
+receptor antagonists are neurotoxic at sufficient exposure", and therefore that
+the window follows from an established fact. **That claim is withdrawn.** The
+Olney lesion establishes that these compounds injure cortical neurons at
+sufficient exposure; it does not supply the coefficient converting that injury
+into this model's dimensionless currency, and the inference from one to the other
+was not warranted.
+
+What can be said is what the critical value means in the model's own units: at
+the critical weight the toxic term contributes injury equal to **16.6%** of the
+untreated burden at the highest dose simulated (3.0 mg/kg), whereas the
+illustrative 2500 contributes **8.8 times** that burden. The first is a weak
+requirement, the second an assumption with nothing measured behind it. The
+statement the manuscript now makes is conditional: an interior optimum exists if
+and only if the toxic weight exceeds a boundary lying between 20.8 and 122.8 over
+the admissible box, and where the true value falls relative to it is unknown.
 
 ## 6. What this does not establish
 
@@ -125,7 +185,15 @@ The decomposition says which coefficient combinations the model can distinguish
 **given its structure**. It does not validate the structure. If the true relation
 between interneuron blockade and injury is not convex above a threshold, or if
 the protective term should not scale with the excitotoxic flux, no analysis of
-the coefficients will help.
+the coefficients will help. `scripts/run_structural_sensitivity.py` therefore
+varies five structural assumptions directly — the integration horizon, the toxic
+exponent, the glutamate gating of occupancy, interneuron selectivity and the
+protective law — and recomputes the closed form and the certificate inside each.
+The interior optimum and the ordering against a slow infusion survive all of
+them; the ordering against a 40-min infusion does not survive a linear toxic
+rate, and nothing survives moving the drug-free channel gate. Five variants are
+not a proof of structural robustness, and the ones varied are the ones we thought
+of.
 
 Nor does it make the injury readout dimensional. `I` is in arbitrary units
 before and after. The conclusions that survive the sweep are ordinal ones, about
@@ -135,5 +203,11 @@ conclusions drawn.
 ## 7. Reproducing
 
 ```bash
-PYTHONPATH=. python scripts/run_identifiability.py   # ~5 min
+PYTHONPATH=. python scripts/run_identifiability.py        # ~5 min, the sweep
+PYTHONPATH=. python scripts/run_certification.py          # Propositions 2 and 3
+PYTHONPATH=. python scripts/run_structural_sensitivity.py # the structural variants
+PYTHONPATH=. python scripts/run_window_definitions.py     # the two dose ranges
 ```
+
+`tests/test_published_claims.py` asserts the results of all four, including the
+vertex bound of Proposition 2 against brute force over a dense interior grid.
