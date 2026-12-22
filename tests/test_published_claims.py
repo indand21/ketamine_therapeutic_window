@@ -132,3 +132,124 @@ def test_no_second_sensitivity_problem():
             and '"num_vars":' in p.read_text(encoding="utf-8")]
     assert [p.name for p in hits] == ["run_sobol.py"], \
         f"more than one sensitivity problem definition: {[str(p) for p in hits]}"
+
+
+# ---------------------------------------------------------------------------
+# The continuous-domain claims added in revision
+# ---------------------------------------------------------------------------
+
+@pytest.fixture(scope="module")
+def certification():
+    path = RESULTS / "certification.json"
+    if not path.exists():
+        pytest.skip("results/certification.json not present")
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def test_vertex_minimum_bounds_the_rectangle():
+    """Proposition 2: an affine function on a rectangle is minimised at a vertex.
+
+    The manuscript rests the regimen ordering on this, so it is checked against
+    brute force rather than taken on faith: for random coefficient rectangles the
+    minimum over a dense interior grid must never fall below the vertex minimum.
+    """
+    cert = load_script("run_certification")
+    pre_x = cert.trajectory(cert.bolus(0.5))
+    pre_y = cert.trajectory(cert.infusion(0.5))
+    rng = np.random.default_rng(20261223)
+    for _ in range(5):
+        kappa = float(rng.uniform(2.0, 10.0))
+        theta = float(rng.uniform(0.15, 0.45))
+        a_lo, a_hi = sorted(rng.uniform(0.1, 1.5, 2))
+        b_lo, b_hi = sorted(rng.uniform(1.0, 25000.0, 2))
+        dP = float(cert.PQ(pre_x, kappa)[0][0] - cert.PQ(pre_y, kappa)[0][0])
+        dQ = float(cert.PQ(pre_x, kappa)[1][0] - cert.PQ(pre_y, kappa)[1][0])
+        dR = float(cert.R(pre_x, theta)[0] - cert.R(pre_y, theta)[0])
+
+        def dJ(a, b):
+            return dP - a * dQ + b * dR
+
+        vertex = min(dJ(a, b) for a in (a_lo, a_hi) for b in (b_lo, b_hi))
+        grid = min(dJ(a, b)
+                   for a in np.linspace(a_lo, a_hi, 40)
+                   for b in np.linspace(b_lo, b_hi, 40))
+        assert grid >= vertex - 1e-9 * max(1.0, abs(vertex))
+
+
+def test_critical_weight_closed_form_matches_the_classification():
+    """Proposition 3: the closed form must switch the classification exactly."""
+    cert = load_script("run_certification")
+    ident = load_script("run_identifiability")
+    pre = [cert.trajectory(cert.infusion(float(d))) for d in cert.DOSES]
+    kappa, theta = ident.NOMINAL["kappa"], ident.NOMINAL["theta"]
+    a = ident.NOMINAL["beta"] / ident.NOMINAL["alpha"]
+    P = np.array([cert.PQ(p, kappa)[0][0] for p in pre])
+    Q = np.array([cert.PQ(p, kappa)[1][0] for p in pre])
+    R = np.array([cert.R(p, theta)[0] for p in pre])
+    b_crit = float(cert.critical_weight(P, Q, R, a)[0][0])
+    assert cert.classify_matches(P, Q, R, a, b_crit)
+    assert 20.0 < b_crit < 130.0
+
+
+def test_certified_ordering_and_boundary(certification):
+    """The headline numbers of the revision, against the stored run."""
+    ro = certification["regimen_ordering"]
+    assert ro["bolus_vs_40min_0.5"]["certified_positive"]
+    assert ro["bolus_vs_8h_0.5"]["certified_positive"]
+    assert ro["bolus_vs_40min_0.5"]["vertex_evaluations"] == 2108
+    table = ro["bolus_vs_infusion_by_dose_and_duration"]
+    highest = {tag: max(r["dose_mg_kg"] for r in table
+                        if r["infusion"] == tag and r["certified_positive"])
+               for tag in ("40min", "2h", "4h", "8h")}
+    assert highest == {"40min": 0.95, "2h": 1.5, "4h": 2.0, "8h": 3.0}
+
+    cw = certification["critical_weight"]
+    assert cw["closed_form_matches_classification"]
+    assert cw["nominal"]["critical_weight"] == pytest.approx(47.4, rel=0.01)
+    assert cw["continuous_in_beta_ratio"]["min_over_kappa_theta_grid"] == \
+        pytest.approx(20.8, rel=0.01)
+    assert cw["continuous_in_beta_ratio"]["max_over_kappa_theta_grid"] == \
+        pytest.approx(122.8, rel=0.01)
+    # the published grid counts must still fall out of the closed form
+    assert cw["on_published_grid"]["n_grid_points_above_critical"] == 569667
+    assert cw["on_published_grid"]["n_grid_points"] == 932263
+
+
+def test_structural_variants_agree_with_the_table():
+    """Table 5 of the manuscript, against the stored run."""
+    path = RESULTS / "structural_sensitivity.json"
+    if not path.exists():
+        pytest.skip("results/structural_sensitivity.json not present")
+    ss = json.loads(path.read_text(encoding="utf-8"))
+
+    assert ss["published"]["optimal_dose"] == 0.30
+    assert ss["published"]["net_protective"] == [0.05, 0.35]
+    # the ordering against a slow infusion survives every variant
+    for group in ("horizon", "exponent", "selectivity"):
+        for key, r in ss[group].items():
+            assert r["ordering_bolus_vs_8h"]["certified_positive"], (group, key)
+    # and against a 40-min infusion it fails for a linear toxic rate
+    assert not ss["exponent"]["1"]["ordering_bolus_vs_40min"]["certified_positive"]
+    assert ss["exponent"]["1.5"]["ordering_bolus_vs_40min"]["certified_positive"]
+    # the two glutamate couplings disagree, which is the reported result
+    assert ss["glutamate_gating"]["fold"]["interior_optimum"]
+    assert not ss["glutamate_gating"]["direct"]["interior_optimum"]
+    # a thresholdless linear toxic term does not preclude a protective dose
+    assert ss["linear_thresholdless"]["largest_weight_with_a_protective_dose"] > 0
+
+
+def test_interaction_share_is_one_minus_sum_of_first_order():
+    """The arithmetic the earlier version got wrong."""
+    path = RESULTS / "sobol_convergence.json"
+    if not path.exists():
+        pytest.skip("results/sobol_convergence.json not present")
+    sc = json.loads(path.read_text(encoding="utf-8"))
+    for row in sc["sequence"]:
+        assert row["interaction_share"] == pytest.approx(1.0 - row["sum_S1"])
+    stored = json.loads((RESULTS / "sobol.json").read_text(encoding="utf-8"))
+    run = stored["second_order_run"]
+    wrong = 1 - run["sum_S1"] / run["sum_ST"]
+    right = 1 - run["sum_S1"]
+    assert wrong == pytest.approx(0.91, abs=0.01)
+    assert right == pytest.approx(0.79, abs=0.01)
+

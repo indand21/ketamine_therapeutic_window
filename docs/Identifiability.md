@@ -11,8 +11,10 @@ scale invariance under `alpha`, and exhaustive enumeration in place of sampling.
 The two structural conditions under which the argument holds — that the
 unmeasured coefficients do not feed back into the states driving the output
 (the premise opening Sect. 2), and that the output is linear in some of them —
-are stated in general form in Sect. 2.3.4 of the manuscript; Sect. 6 below
-records what the result does not establish.
+are stated in general form in the manuscript's Methods, under "Exact
+reduction of the injury layer" and its "When this applies" subsection;
+Sect. 6 below records what the result does not establish. The subsection is
+named rather than numbered here because each journal has renumbered it.
 
 ---
 

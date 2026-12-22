@@ -1,9 +1,18 @@
-"""Structural and practical identifiability checks (Tasks #20, #21).
+"""Generic identifiability utilities: observability and Fisher information.
 
 Provides:
-    - Structural identifiability: observability analysis
-    - Practical identifiability: Fisher Information Matrix (FIM)
-    - Profile likelihood (placeholder for full implementation)
+    - a rank test on an observability-style sensitivity matrix
+    - a Fisher information matrix and its conditioning
+
+NOTE ON WHAT IS PUBLISHED WHERE.  No result in the manuscript depends on this
+module.  The exact reduction of the injury layer (Proposition 1), its three
+corollaries and the exhaustive sweep of the admissible coefficient set are
+implemented in scripts/run_identifiability.py, which wrote
+results/identifiability.json; tests/test_published_claims.py checks that
+script's decomposition against full numerical integration.  The functions here
+are general-purpose machinery, exercised by tests/test_phase6.py, and they do
+not implement profile likelihood: for the downstream coefficients there is no
+likelihood to profile, which is the point the manuscript makes.
 """
 
 from __future__ import annotations

@@ -1,0 +1,118 @@
+{
+  "published_fit": {
+    "penalty_weight": 1.0,
+    "refit": false,
+    "calibration_MAPE_percent": 9.736126389934906,
+    "calibration_geometric_mean_ratio": 0.9361829513959082,
+    "evaluation_MAPE_percent": 27.918061639046183,
+    "evaluation_RMSLE_log10": 0.30966114509151604,
+    "evaluation_geometric_mean_ratio": 0.7428704201306363,
+    "evaluation_fraction_within_2fold": 0.7222222222222222,
+    "CL_S_l_per_h": 92.65357311902447,
+    "Vss_l": 284.0861586276676,
+    "t_half_S_h": 4.080329087778938
+  },
+  "note": "The evaluation curves selected the penalty weight.  No model parameter was estimated from them, but they are not a validation set: the reported evaluation error is the minimum over the candidate weights and is optimistic by construction.",
+  "chosen_weight": 1.0,
+  "candidate_weights": [
+    0.25,
+    0.5,
+    1.0,
+    2.0,
+    4.0
+  ],
+  "rows": [
+    {
+      "penalty_weight": 0.0,
+      "refit": true,
+      "calibration_MAPE_percent": 8.975181457747826,
+      "calibration_geometric_mean_ratio": 1.0120800155661667,
+      "evaluation_MAPE_percent": 16.56792227065734,
+      "evaluation_RMSLE_log10": 0.6355932298022937,
+      "evaluation_geometric_mean_ratio": 0.506322838808958,
+      "evaluation_fraction_within_2fold": 0.5555555555555556,
+      "CL_S_l_per_h": 91.74174351951504,
+      "Vss_l": 191.27970149893602,
+      "t_half_S_h": 2.4031450260891196
+    },
+    {
+      "penalty_weight": 0.25,
+      "refit": true,
+      "calibration_MAPE_percent": 8.204595882867306,
+      "calibration_geometric_mean_ratio": 0.999726318750103,
+      "evaluation_MAPE_percent": 16.924905779816374,
+      "evaluation_RMSLE_log10": 0.6143850676696162,
+      "evaluation_geometric_mean_ratio": 0.5200489881989844,
+      "evaluation_fraction_within_2fold": 0.6111111111111112,
+      "CL_S_l_per_h": 92.55207923206075,
+      "Vss_l": 199.26693277249814,
+      "t_half_S_h": 2.449692813632388
+    },
+    {
+      "penalty_weight": 0.5,
+      "refit": true,
+      "calibration_MAPE_percent": 9.466013519001082,
+      "calibration_geometric_mean_ratio": 0.9846693757809003,
+      "evaluation_MAPE_percent": 26.165746837245315,
+      "evaluation_RMSLE_log10": 0.47254117952625563,
+      "evaluation_geometric_mean_ratio": 0.6281778966165565,
+      "evaluation_fraction_within_2fold": 0.7222222222222222,
+      "CL_S_l_per_h": 91.33485430367087,
+      "Vss_l": 223.92828943186316,
+      "t_half_S_h": 2.9167363446050665
+    },
+    {
+      "penalty_weight": 1.0,
+      "refit": true,
+      "calibration_MAPE_percent": 10.1688942647284,
+      "calibration_geometric_mean_ratio": 0.9359834718538116,
+      "evaluation_MAPE_percent": 31.275723169692686,
+      "evaluation_RMSLE_log10": 0.2719607418713233,
+      "evaluation_geometric_mean_ratio": 0.7839937954452573,
+      "evaluation_fraction_within_2fold": 0.7777777777777778,
+      "CL_S_l_per_h": 91.43876040307094,
+      "Vss_l": 307.0303773514621,
+      "t_half_S_h": 4.550770398172769
+    },
+    {
+      "penalty_weight": 2.0,
+      "refit": true,
+      "calibration_MAPE_percent": 10.477664860877045,
+      "calibration_geometric_mean_ratio": 0.9043766049634541,
+      "evaluation_MAPE_percent": 25.03055994936443,
+      "evaluation_RMSLE_log10": 0.23844798433782435,
+      "evaluation_geometric_mean_ratio": 0.7817003832397086,
+      "evaluation_fraction_within_2fold": 0.7222222222222222,
+      "CL_S_l_per_h": 94.09523042678434,
+      "Vss_l": 393.8267259666227,
+      "t_half_S_h": 6.242230774510734
+    },
+    {
+      "penalty_weight": 4.0,
+      "refit": true,
+      "calibration_MAPE_percent": 9.977108182258831,
+      "calibration_geometric_mean_ratio": 0.9062833518364168,
+      "evaluation_MAPE_percent": 26.58035634268861,
+      "evaluation_RMSLE_log10": 0.23961829037962654,
+      "evaluation_geometric_mean_ratio": 0.7675495063962947,
+      "evaluation_fraction_within_2fold": 0.6111111111111112,
+      "CL_S_l_per_h": 95.97633777261468,
+      "Vss_l": 418.445781839113,
+      "t_half_S_h": 6.559977016165638
+    }
+  ],
+  "evaluation_MAPE_at_chosen": 31.275723169692686,
+  "evaluation_MAPE_range_over_candidates": [
+    16.924905779816374,
+    31.275723169692686
+  ],
+  "evaluation_MAPE_without_penalty": 16.56792227065734,
+  "calibration_MAPE_range_over_candidates": [
+    8.204595882867306,
+    10.477664860877045
+  ],
+  "chosen_minimises_MAPE_over_candidates": false,
+  "chosen_minimises_log_scale_error_over_candidates": false,
+  "weight_minimising_MAPE": 0.25,
+  "weight_minimising_log_scale_error": 2.0
+}

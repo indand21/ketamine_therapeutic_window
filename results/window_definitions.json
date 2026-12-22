@@ -1,0 +1,398 @@
+{
+  "tolerance": 0.1,
+  "definitions": {
+    "near_optimal": "doses with injury within 10% of the minimum",
+    "net_protective": "doses with injury below the untreated value"
+  },
+  "nominal": {
+    "optimal_dose": 0.3,
+    "minimum_injury": 59.4661,
+    "untreated_injury": 61.15864191205431,
+    "max_reduction_pct": 2.767461570661057,
+    "near_optimal": [
+      0.05,
+      0.45
+    ],
+    "near_optimal_ceiling": 65.41271,
+    "untreated_is_near_optimal": true,
+    "net_protective": [
+      0.05,
+      0.35
+    ],
+    "net_protective_contiguous": true,
+    "net_protective_upper_interpolated": 0.3827181984413496,
+    "near_optimal_but_not_protective": [
+      0.4,
+      0.45
+    ],
+    "injury_at_0.5": 70.4602,
+    "injury_at_1.0": 166.535,
+    "0.5_net_protective": false,
+    "1.0_net_protective": false
+  },
+  "brain_equilibration": {
+    "baseline": {
+      "optimal_dose": 0.3,
+      "minimum_injury": 59.466116688204174,
+      "untreated_injury": 61.15864191203836,
+      "max_reduction_pct": 2.7674342838882344,
+      "near_optimal": [
+        0.05,
+        0.45
+      ],
+      "near_optimal_ceiling": 65.41272835702459,
+      "untreated_is_near_optimal": true,
+      "net_protective": [
+        0.05,
+        0.35
+      ],
+      "net_protective_contiguous": true,
+      "net_protective_upper_interpolated": 0.38271812408044953,
+      "near_optimal_but_not_protective": [
+        0.4,
+        0.45
+      ],
+      "injury_at_0.5": 70.46019859885433,
+      "injury_at_1.0": 166.53467354253362,
+      "0.5_net_protective": false,
+      "1.0_net_protective": false
+    },
+    "slow_bbb": {
+      "optimal_dose": 0.35,
+      "minimum_injury": 59.278255430335335,
+      "untreated_injury": 61.15864191203836,
+      "max_reduction_pct": 3.0746047049368754,
+      "near_optimal": [
+        0.05,
+        0.45
+      ],
+      "near_optimal_ceiling": 65.20608097336887,
+      "untreated_is_near_optimal": true,
+      "net_protective": [
+        0.05,
+        0.4
+      ],
+      "net_protective_contiguous": true,
+      "net_protective_upper_interpolated": 0.426315003148848,
+      "near_optimal_but_not_protective": [
+        0.45
+      ],
+      "injury_at_0.5": 65.76109647873284,
+      "injury_at_1.0": 152.28033987492125,
+      "0.5_net_protective": false,
+      "1.0_net_protective": false
+    },
+    "human_psych": {
+      "optimal_dose": 0.3,
+      "minimum_injury": 59.466116688204174,
+      "untreated_injury": 61.15864191203836,
+      "max_reduction_pct": 2.7674342838882344,
+      "near_optimal": [
+        0.05,
+        0.45
+      ],
+      "near_optimal_ceiling": 65.41272835702459,
+      "untreated_is_near_optimal": true,
+      "net_protective": [
+        0.05,
+        0.35
+      ],
+      "net_protective_contiguous": true,
+      "net_protective_upper_interpolated": 0.38271812408044953,
+      "near_optimal_but_not_protective": [
+        0.4,
+        0.45
+      ],
+      "injury_at_0.5": 70.46019859885433,
+      "injury_at_1.0": 166.53467354253362,
+      "0.5_net_protective": false,
+      "1.0_net_protective": false
+    },
+    "human_constrained": {
+      "optimal_dose": 0.35,
+      "minimum_injury": 59.278255430335335,
+      "untreated_injury": 61.15864191203836,
+      "max_reduction_pct": 3.0746047049368754,
+      "near_optimal": [
+        0.05,
+        0.45
+      ],
+      "near_optimal_ceiling": 65.20608097336887,
+      "untreated_is_near_optimal": true,
+      "net_protective": [
+        0.05,
+        0.4
+      ],
+      "net_protective_contiguous": true,
+      "net_protective_upper_interpolated": 0.426315003148848,
+      "near_optimal_but_not_protective": [
+        0.45
+      ],
+      "injury_at_0.5": 65.76109647873284,
+      "injury_at_1.0": 152.28033987492125,
+      "0.5_net_protective": false,
+      "1.0_net_protective": false
+    },
+    "slow_bbb_ci_fast": {
+      "optimal_dose": 0.3,
+      "minimum_injury": 59.45012000690957,
+      "untreated_injury": 61.15864191203836,
+      "max_reduction_pct": 2.7935903278985146,
+      "near_optimal": [
+        0.05,
+        0.45
+      ],
+      "near_optimal_ceiling": 65.39513200760054,
+      "untreated_is_near_optimal": true,
+      "net_protective": [
+        0.05,
+        0.4
+      ],
+      "net_protective_contiguous": true,
+      "net_protective_upper_interpolated": 0.4021535490876553,
+      "near_optimal_but_not_protective": [
+        0.45
+      ],
+      "injury_at_0.5": 68.46438129733455,
+      "injury_at_1.0": 160.91791297356076,
+      "0.5_net_protective": false,
+      "1.0_net_protective": false
+    },
+    "slow_bbb_ci_slow": {
+      "optimal_dose": 0.4,
+      "minimum_injury": 59.10921558254288,
+      "untreated_injury": 61.15864191203836,
+      "max_reduction_pct": 3.351000390824696,
+      "near_optimal": [
+        0.05,
+        0.5
+      ],
+      "near_optimal_ceiling": 65.02013714079717,
+      "untreated_is_near_optimal": true,
+      "net_protective": [
+        0.05,
+        0.45
+      ],
+      "net_protective_contiguous": true,
+      "net_protective_upper_interpolated": 0.4759799157809047,
+      "near_optimal_but_not_protective": [
+        0.5
+      ],
+      "injury_at_0.5": 62.21111980763815,
+      "injury_at_1.0": 137.76071033905782,
+      "0.5_net_protective": false,
+      "1.0_net_protective": false
+    }
+  },
+  "enantiomer_ratio": {
+    "model_default_temme": {
+      "optimal_dose": 0.35,
+      "minimum_injury": 59.297635283771214,
+      "untreated_injury": 61.15864191205431,
+      "max_reduction_pct": 3.042916863587663,
+      "near_optimal": [
+        0.05,
+        0.45
+      ],
+      "near_optimal_ceiling": 65.22739881214834,
+      "untreated_is_near_optimal": true,
+      "net_protective": [
+        0.05,
+        0.4
+      ],
+      "net_protective_contiguous": true,
+      "net_protective_upper_interpolated": 0.4257779047323998,
+      "near_optimal_but_not_protective": [
+        0.45
+      ],
+      "injury_at_0.5": 65.78670738357299,
+      "injury_at_1.0": 152.3227072036719,
+      "0.5_net_protective": false,
+      "1.0_net_protective": false,
+      "s_to_r_ratio": 1.3636
+    },
+    "dahan2024_point_1.9": {
+      "optimal_dose": 0.4,
+      "minimum_injury": 59.30430720001762,
+      "untreated_injury": 61.15864191205431,
+      "max_reduction_pct": 3.032007667376279,
+      "near_optimal": [
+        0.05,
+        0.55
+      ],
+      "near_optimal_ceiling": 65.23473792001938,
+      "untreated_is_near_optimal": true,
+      "net_protective": [
+        0.05,
+        0.45
+      ],
+      "net_protective_contiguous": true,
+      "net_protective_upper_interpolated": 0.48843904382703585,
+      "near_optimal_but_not_protective": [
+        0.5,
+        0.55
+      ],
+      "injury_at_0.5": 61.53346015824137,
+      "injury_at_1.0": 125.32065751417157,
+      "0.5_net_protective": false,
+      "1.0_net_protective": false,
+      "s_to_r_ratio": 1.923
+    },
+    "dahan2024_ci_equipotent": {
+      "optimal_dose": 0.3,
+      "minimum_injury": 59.28863773555777,
+      "untreated_injury": 61.15864191205431,
+      "max_reduction_pct": 3.057628681790529,
+      "near_optimal": [
+        0.05,
+        0.4
+      ],
+      "near_optimal_ceiling": 65.21750150911355,
+      "untreated_is_near_optimal": true,
+      "net_protective": [
+        0.05,
+        0.35
+      ],
+      "net_protective_contiguous": true,
+      "net_protective_upper_interpolated": 0.36584241772851256,
+      "near_optimal_but_not_protective": [
+        0.4
+      ],
+      "injury_at_0.5": 74.2843342143472,
+      "injury_at_1.0": 189.52090844025494,
+      "0.5_net_protective": false,
+      "1.0_net_protective": false,
+      "s_to_r_ratio": 0.99
+    },
+    "dahan2024_ci_weak_R": {
+      "optimal_dose": 0.5,
+      "minimum_injury": 59.311975688219306,
+      "untreated_injury": 61.15864191205431,
+      "max_reduction_pct": 3.0194689844331304,
+      "near_optimal": [
+        0.05,
+        0.7
+      ],
+      "near_optimal_ceiling": 65.24317325704124,
+      "untreated_is_near_optimal": true,
+      "net_protective": [
+        0.05,
+        0.6
+      ],
+      "net_protective_contiguous": true,
+      "net_protective_upper_interpolated": 0.6318084763967893,
+      "near_optimal_but_not_protective": [
+        0.65,
+        0.7
+      ],
+      "injury_at_0.5": 59.311975688219306,
+      "injury_at_1.0": 88.01423802978327,
+      "0.5_net_protective": true,
+      "1.0_net_protective": false,
+      "s_to_r_ratio": 5.556
+    },
+    "olofsen2022_R_inert": {
+      "optimal_dose": 0.6,
+      "minimum_injury": 59.32275106331378,
+      "untreated_injury": 61.15864191205431,
+      "max_reduction_pct": 3.0018502558976436,
+      "near_optimal": [
+        0.05,
+        0.85
+      ],
+      "near_optimal_ceiling": 65.25502616964516,
+      "untreated_is_near_optimal": true,
+      "net_protective": [
+        0.05,
+        0.75
+      ],
+      "net_protective_contiguous": true,
+      "net_protective_upper_interpolated": 0.7502558337791124,
+      "near_optimal_but_not_protective": [
+        0.8,
+        0.85
+      ],
+      "injury_at_0.5": 59.545704766609546,
+      "injury_at_1.0": 73.19028950099614,
+      "0.5_net_protective": true,
+      "1.0_net_protective": false,
+      "s_to_r_ratio": "inert"
+    }
+  },
+  "cyp2b6": {
+    "*1/*1": {
+      "optimal_dose": 0.3,
+      "minimum_injury": 59.46612112046627,
+      "untreated_injury": 61.15864191205431,
+      "max_reduction_pct": 2.7674270367577334,
+      "near_optimal": [
+        0.05,
+        0.45
+      ],
+      "near_optimal_ceiling": 65.4127332325129,
+      "untreated_is_near_optimal": true,
+      "net_protective": [
+        0.05,
+        0.35
+      ],
+      "net_protective_contiguous": true,
+      "net_protective_upper_interpolated": 0.3827181223471609,
+      "near_optimal_but_not_protective": [
+        0.4,
+        0.45
+      ],
+      "injury_at_0.5": 70.46019352263441,
+      "injury_at_1.0": 166.53466618719278,
+      "0.5_net_protective": false,
+      "1.0_net_protective": false
+    },
+    "*1/*6": {
+      "optimal_dose": 0.25,
+      "minimum_injury": 58.76256162043433,
+      "untreated_injury": 61.15864191205431,
+      "max_reduction_pct": 3.9178114763658756,
+      "near_optimal": [
+        0.05,
+        0.35
+      ],
+      "near_optimal_ceiling": 64.63881778247777,
+      "untreated_is_near_optimal": true,
+      "net_protective": [
+        0.05,
+        0.3
+      ],
+      "net_protective_contiguous": true,
+      "net_protective_upper_interpolated": 0.34365694301931327,
+      "near_optimal_but_not_protective": [
+        0.35
+      ],
+      "injury_at_0.5": 81.29808697269776,
+      "injury_at_1.0": 214.62251984856775,
+      "0.5_net_protective": false,
+      "1.0_net_protective": false
+    },
+    "*6/*6": {
+      "optimal_dose": 0.25,
+      "minimum_injury": 57.29192412575712,
+      "untreated_injury": 61.15864191205431,
+      "max_reduction_pct": 6.3224389316190175,
+      "near_optimal": [
+        0.05,
+        0.3
+      ],
+      "near_optimal_ceiling": 63.02111653833284,
+      "untreated_is_near_optimal": true,
+      "net_protective": [
+        0.05,
+        0.3
+      ],
+      "net_protective_contiguous": true,
+      "net_protective_upper_interpolated": 0.32169632570894857,
+      "near_optimal_but_not_protective": [],
+      "injury_at_0.5": 93.94610694110902,
+      "injury_at_1.0": 271.28622811319525,
+      "0.5_net_protective": false,
+      "1.0_net_protective": false
+    }
+  }
+}

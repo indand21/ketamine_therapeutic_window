@@ -1,18 +1,17 @@
-"""Phase 6 — Sensitivity Analysis, Virtual Population, Emergence Test.
+"""Phase 6 — Virtual Population, Emergence Test, identifiability utilities.
 
 Provides:
-    - Global sensitivity analysis (Sobol/Morris) via SALib
     - Virtual population generation (CYP2B6, injury severity, age)
     - Emergence test (ablate L3b, perturb L2, U-shape audit)
-    - Structural/practical identifiability checks
+    - Generic identifiability utilities (observability, Fisher information)
+
+The global sensitivity analysis reported in the manuscript is NOT here: it is
+scripts/run_sobol.py, which owns the 14-parameter problem definition and wrote
+results/sobol.json.  A second, 10-parameter version of it used to live in this
+package, unused and with different bounds; it was removed rather than left to
+contradict the published analysis.
 """
 
-from src.phase6.sensitivity import (
-    SensitivityResult,
-    run_sobol_analysis,
-    run_morris_analysis,
-    qsp_forward,
-)
 from src.phase6.virtual_population import (
     VirtualSubject,
     VirtualPopulation,

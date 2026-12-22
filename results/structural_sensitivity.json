@@ -1,0 +1,1835 @@
+{
+  "nominal_coefficients": {
+    "alpha": 1.0,
+    "beta": 0.8,
+    "gamma": 50.0,
+    "g_gain": 50.0,
+    "theta": 0.3,
+    "kappa": 5.0,
+    "beta_over_alpha": 0.8,
+    "Gamma_over_alpha": 2500.0
+  },
+  "published": {
+    "interior_optimum": true,
+    "optimal_dose": 0.3,
+    "minimum_injury": 59.46599219563479,
+    "untreated_injury": 61.15864377080922,
+    "max_reduction_pct": 2.767640795825375,
+    "near_optimal_10pct": [
+      0.05,
+      0.45
+    ],
+    "net_protective": [
+      0.05,
+      0.35
+    ],
+    "net_protective_contiguous": true,
+    "net_protective_upper_interpolated": 0.38271841355618813,
+    "injury_at_0.5": {
+      "bolus": 96.61446546980918,
+      "infusion_40min": 70.46039532024527,
+      "infusion_8h": 57.98858410471482,
+      "untreated": 61.15864377080922
+    },
+    "bolus_minus_40min": 26.154070149563907,
+    "bolus_minus_8h": 38.62588136509436,
+    "bolus_reduction_by_8h_pct": 39.97939767846096,
+    "peak_interneuron_occupancy": {
+      "bolus": 0.5563219626159215,
+      "infusion_40min": 0.4170545407115719,
+      "infusion_8h": 0.09967861284514472
+    },
+    "dose_response": [
+      60.837558199991605,
+      60.53519760094957,
+      60.24882932283853,
+      59.97628213378306,
+      59.71580326336693,
+      59.46599219563479,
+      59.90024060619118,
+      61.823321568623776,
+      65.34714285409147,
+      70.46039532024527,
+      76.78876832948129,
+      84.1322296642142,
+      92.50463355011308,
+      101.69928378323391,
+      111.5235892857674,
+      121.8417198041646,
+      132.60166141457705,
+      143.69741010469951,
+      155.03472916083766,
+      166.5359924145335,
+      225.1402112298876,
+      283.31460776618667,
+      394.287703427242,
+      495.587521117468,
+      587.9017914251511
+    ],
+    "critical_weight": {
+      "nominal": 47.4421744427952,
+      "median": 49.625053599402804,
+      "min": 20.81857606899639,
+      "max": 122.84825222526462,
+      "frac_triples_with_a_finite_critical_weight": 1.0,
+      "frac_triples_below_assumed": 1.0
+    },
+    "ordering_bolus_vs_40min": {
+      "vertex_min": 0.1956776711793714,
+      "certified_lower_bound": 0.19371124078579863,
+      "certified_positive": true,
+      "grid_fraction_ordering_holds": 1.0,
+      "theta_range_with_negative_dR": null,
+      "smallest_weight_at_which_ordering_can_reverse": null
+    },
+    "ordering_bolus_vs_8h": {
+      "vertex_min": 0.5868309522781853,
+      "certified_lower_bound": 0.5848465068511732,
+      "certified_positive": true,
+      "grid_fraction_ordering_holds": 1.0,
+      "theta_range_with_negative_dR": null,
+      "smallest_weight_at_which_ordering_can_reverse": null
+    }
+  },
+  "reference_occupancy": 0.5563219626159215,
+  "horizon": {
+    "12": {
+      "interior_optimum": true,
+      "optimal_dose": 0.3,
+      "minimum_injury": 28.87524578449845,
+      "untreated_injury": 30.438657285666867,
+      "max_reduction_pct": 5.13626960117129,
+      "near_optimal_10pct": [
+        0.05,
+        0.4
+      ],
+      "net_protective": [
+        0.05,
+        0.35
+      ],
+      "net_protective_contiguous": true,
+      "net_protective_upper_interpolated": 0.3782623560052562,
+      "injury_at_0.5": {
+        "bolus": 66.13593630034205,
+        "infusion_40min": 39.98009762872513,
+        "infusion_8h": 27.69093818760735,
+        "untreated": 30.438657285666867
+      },
+      "bolus_minus_40min": 26.15583867161692,
+      "bolus_minus_8h": 38.4449981127347,
+      "bolus_reduction_by_8h_pct": 58.13026965876019,
+      "peak_interneuron_occupancy": {
+        "bolus": 0.5562708564375585,
+        "infusion_40min": 0.41847357860642886,
+        "infusion_8h": 0.09958563474204452
+      },
+      "dose_response": [
+        30.13905761119195,
+        29.858161602972658,
+        29.593234344882386,
+        29.342102599338325,
+        29.10301274184914,
+        28.87524578449845,
+        29.34098782493075,
+        31.28291626948784,
+        34.84191724586502,
+        39.98009762872513,
+        46.32632017652389,
+        53.70572507335196,
+        62.10314381174455,
+        71.31687813029036,
+        81.15511422072683,
+        91.4997184354902,
+        102.28865057566233,
+        113.40953818317016,
+        124.76851026970849,
+        136.28826770896575,
+        195.02463947648823,
+        253.30508798368174,
+        364.45538873934737,
+        465.93670830479925,
+        558.4337062407114
+      ],
+      "critical_weight": {
+        "nominal": 34.55371448330709,
+        "median": 36.215566150772894,
+        "min": 15.221759188930205,
+        "max": 86.81934710462245,
+        "frac_triples_with_a_finite_critical_weight": 1.0,
+        "frac_triples_below_assumed": 1.0
+      },
+      "ordering_bolus_vs_40min": {
+        "vertex_min": 0.18723560925016655,
+        "certified_lower_bound": 0.18528280605142763,
+        "certified_positive": true,
+        "grid_fraction_ordering_holds": 1.0,
+        "theta_range_with_negative_dR": null,
+        "smallest_weight_at_which_ordering_can_reverse": null
+      },
+      "ordering_bolus_vs_8h": {
+        "vertex_min": 0.4272253401222014,
+        "certified_lower_bound": 0.42526214710999094,
+        "certified_positive": true,
+        "grid_fraction_ordering_holds": 1.0,
+        "theta_range_with_negative_dR": null,
+        "smallest_weight_at_which_ordering_can_reverse": null
+      },
+      "T_h": 12.0,
+      "n_points": 101
+    },
+    "24": {
+      "interior_optimum": true,
+      "optimal_dose": 0.3,
+      "minimum_injury": 59.46599219563479,
+      "untreated_injury": 61.15864377080922,
+      "max_reduction_pct": 2.767640795825375,
+      "near_optimal_10pct": [
+        0.05,
+        0.45
+      ],
+      "net_protective": [
+        0.05,
+        0.35
+      ],
+      "net_protective_contiguous": true,
+      "net_protective_upper_interpolated": 0.38271841355618813,
+      "injury_at_0.5": {
+        "bolus": 96.61446546980918,
+        "infusion_40min": 70.46039532024527,
+        "infusion_8h": 57.98858410471482,
+        "untreated": 61.15864377080922
+      },
+      "bolus_minus_40min": 26.154070149563907,
+      "bolus_minus_8h": 38.62588136509436,
+      "bolus_reduction_by_8h_pct": 39.97939767846096,
+      "peak_interneuron_occupancy": {
+        "bolus": 0.5563219626159215,
+        "infusion_40min": 0.4170545407115719,
+        "infusion_8h": 0.09967861284514472
+      },
+      "dose_response": [
+        60.837558199991605,
+        60.53519760094957,
+        60.24882932283853,
+        59.97628213378306,
+        59.71580326336693,
+        59.46599219563479,
+        59.90024060619118,
+        61.823321568623776,
+        65.34714285409147,
+        70.46039532024527,
+        76.78876832948129,
+        84.1322296642142,
+        92.50463355011308,
+        101.69928378323391,
+        111.5235892857674,
+        121.8417198041646,
+        132.60166141457705,
+        143.69741010469951,
+        155.03472916083766,
+        166.5359924145335,
+        225.1402112298876,
+        283.31460776618667,
+        394.287703427242,
+        495.587521117468,
+        587.9017914251511
+      ],
+      "critical_weight": {
+        "nominal": 47.4421744427952,
+        "median": 49.625053599402804,
+        "min": 20.81857606899639,
+        "max": 122.84825222526462,
+        "frac_triples_with_a_finite_critical_weight": 1.0,
+        "frac_triples_below_assumed": 1.0
+      },
+      "ordering_bolus_vs_40min": {
+        "vertex_min": 0.1956776711793714,
+        "certified_lower_bound": 0.19371124078579863,
+        "certified_positive": true,
+        "grid_fraction_ordering_holds": 1.0,
+        "theta_range_with_negative_dR": null,
+        "smallest_weight_at_which_ordering_can_reverse": null
+      },
+      "ordering_bolus_vs_8h": {
+        "vertex_min": 0.5868309522781853,
+        "certified_lower_bound": 0.5848465068511732,
+        "certified_positive": true,
+        "grid_fraction_ordering_holds": 1.0,
+        "theta_range_with_negative_dR": null,
+        "smallest_weight_at_which_ordering_can_reverse": null
+      },
+      "T_h": 24.0,
+      "n_points": 200
+    },
+    "48": {
+      "interior_optimum": true,
+      "optimal_dose": 0.3,
+      "minimum_injury": 120.88639954613953,
+      "untreated_injury": 122.59864377088935,
+      "max_reduction_pct": 1.3966257473040586,
+      "near_optimal_10pct": [
+        0.05,
+        0.5
+      ],
+      "net_protective": [
+        0.05,
+        0.35
+      ],
+      "net_protective_contiguous": true,
+      "net_protective_upper_interpolated": 0.38336929409987297,
+      "injury_at_0.5": {
+        "bolus": 158.02356829042625,
+        "infusion_40min": 131.86775172949967,
+        "infusion_8h": 119.36370294581053,
+        "untreated": 122.59864377088935
+      },
+      "bolus_minus_40min": 26.15581656092658,
+      "bolus_minus_8h": 38.659865344615724,
+      "bolus_reduction_by_8h_pct": 24.464619906294004,
+      "peak_interneuron_occupancy": {
+        "bolus": 0.5563219716222618,
+        "infusion_40min": 0.41705453961264527,
+        "infusion_8h": 0.09967861265738023
+      },
+      "dose_response": [
+        122.27429144802095,
+        121.96866454448394,
+        121.67903053972515,
+        121.40321805562486,
+        121.13947461863201,
+        120.88639954613953,
+        121.31738441956739,
+        123.23720230286933,
+        126.75776133183356,
+        131.86775172949967,
+        138.19286343818504,
+        145.53306374977586,
+        153.9022087124469,
+        163.09359795212072,
+        172.91464239028687,
+        183.22951615163146,
+        193.98619905528955,
+        205.07869448142796,
+        216.41275438141832,
+        227.91075432589645,
+        286.49869621963853,
+        344.656833364088,
+        455.59744754938447,
+        556.8648429559579,
+        649.1467446026925
+      ],
+      "critical_weight": {
+        "nominal": 63.56178522285417,
+        "median": 65.95048130717664,
+        "min": 28.297247390955,
+        "max": 164.0110835835558,
+        "frac_triples_with_a_finite_critical_weight": 1.0,
+        "frac_triples_below_assumed": 1.0
+      },
+      "ordering_bolus_vs_40min": {
+        "vertex_min": 0.19693892819036843,
+        "certified_lower_bound": 0.1949701811060764,
+        "certified_positive": true,
+        "grid_fraction_ordering_holds": 1.0,
+        "theta_range_with_negative_dR": null,
+        "smallest_weight_at_which_ordering_can_reverse": null
+      },
+      "ordering_bolus_vs_8h": {
+        "vertex_min": 0.6114048930798415,
+        "certified_lower_bound": 0.6094169554360184,
+        "certified_positive": true,
+        "grid_fraction_ordering_holds": 1.0,
+        "theta_range_with_negative_dR": null,
+        "smallest_weight_at_which_ordering_can_reverse": null
+      },
+      "T_h": 48.0,
+      "n_points": 399
+    },
+    "72": {
+      "interior_optimum": true,
+      "optimal_dose": 0.3,
+      "minimum_injury": 182.32604755018204,
+      "untreated_injury": 184.03864377088965,
+      "max_reduction_pct": 0.9305633782216016,
+      "near_optimal_10pct": [
+        0.05,
+        0.55
+      ],
+      "net_protective": [
+        0.05,
+        0.35
+      ],
+      "net_protective_contiguous": true,
+      "net_protective_upper_interpolated": 0.38338100761807326,
+      "injury_at_0.5": {
+        "bolus": 219.4630164794204,
+        "infusion_40min": 193.30716476959378,
+        "infusion_8h": 180.8025368538123,
+        "untreated": 184.03864377088965
+      },
+      "bolus_minus_40min": 26.155851709826607,
+      "bolus_minus_8h": 38.660479625608076,
+      "bolus_reduction_by_8h_pct": 17.615942879940032,
+      "peak_interneuron_occupancy": {
+        "bolus": 0.5563219780805587,
+        "infusion_40min": 0.4170545372353126,
+        "infusion_8h": 0.09967861224787893
+      },
+      "dose_response": [
+        183.71423271316866,
+        183.4085472026469,
+        183.1188544904419,
+        182.84298340928976,
+        182.57918136655127,
+        182.32604755018204,
+        182.756973743825,
+        184.6767330898112,
+        188.1972335245884,
+        193.30716476959378,
+        199.63221742343683,
+        206.97236101900128,
+        215.3414455304877,
+        224.53277693057683,
+        234.35376269953483,
+        244.66857644957554,
+        255.42519982207176,
+        266.5176352030041,
+        277.85163940426213,
+        289.34958386139493,
+        347.9372320521743,
+        406.09507540444713,
+        517.0350990549916,
+        618.3019146160616,
+        710.5832175281747
+      ],
+      "critical_weight": {
+        "nominal": 78.50929455525271,
+        "median": 80.94178950677328,
+        "min": 35.32455911285689,
+        "max": 200.9785761846858,
+        "frac_triples_with_a_finite_critical_weight": 1.0,
+        "frac_triples_below_assumed": 1.0
+      },
+      "ordering_bolus_vs_40min": {
+        "vertex_min": 0.19696174077459794,
+        "certified_lower_bound": 0.1949929517332047,
+        "certified_positive": true,
+        "grid_fraction_ordering_holds": 1.0,
+        "theta_range_with_negative_dR": null,
+        "smallest_weight_at_which_ordering_can_reverse": null
+      },
+      "ordering_bolus_vs_8h": {
+        "vertex_min": 0.6118465938490615,
+        "certified_lower_bound": 0.609858593124562,
+        "certified_positive": true,
+        "grid_fraction_ordering_holds": 1.0,
+        "theta_range_with_negative_dR": null,
+        "smallest_weight_at_which_ordering_can_reverse": null
+      },
+      "T_h": 72.0,
+      "n_points": 598
+    }
+  },
+  "exponent": {
+    "1": {
+      "interior_optimum": true,
+      "optimal_dose": 0.3,
+      "minimum_injury": 59.49172305246071,
+      "untreated_injury": 61.15864377080922,
+      "max_reduction_pct": 2.7255684815301966,
+      "near_optimal_10pct": [
+        0.05,
+        0.35
+      ],
+      "net_protective": [
+        0.05,
+        0.3
+      ],
+      "net_protective_contiguous": true,
+      "net_protective_upper_interpolated": 0.31534759439084853,
+      "injury_at_0.5": {
+        "bolus": 106.9703945108714,
+        "infusion_40min": 90.75561165229666,
+        "infusion_8h": 57.98858410471482,
+        "untreated": 61.15864377080922
+      },
+      "bolus_minus_40min": 16.214782858574736,
+      "bolus_minus_8h": 48.98181040615658,
+      "bolus_reduction_by_8h_pct": 45.790062409444104,
+      "peak_interneuron_occupancy": {
+        "bolus": 0.5563219626159215,
+        "infusion_40min": 0.4170545407115719,
+        "infusion_8h": 0.09967861284514472
+      },
+      "dose_response": [
+        60.837558199991605,
+        60.53519760094957,
+        60.24882932283853,
+        59.97628213378306,
+        59.71580326336693,
+        59.49172305246071,
+        64.92228329499116,
+        71.7390654134496,
+        81.50408087090305,
+        90.75561165229666,
+        99.3128257681501,
+        109.11726568308569,
+        119.19858230907585,
+        128.6472913087717,
+        137.52149829417087,
+        146.50400508037634,
+        155.3806810732095,
+        163.781679885899,
+        171.7447395505267,
+        179.30364066027764,
+        215.2249339746678,
+        248.68843477441808,
+        306.8156078420466,
+        356.6902893765538,
+        402.23670668239885
+      ],
+      "critical_weight": {
+        "nominal": 78.6863659146174,
+        "median": 82.67818134153825,
+        "min": 21.3838293502841,
+        "max": 377.37701925476887,
+        "frac_triples_with_a_finite_critical_weight": 1.0,
+        "frac_triples_below_assumed": 1.0
+      },
+      "ordering_bolus_vs_40min": {
+        "vertex_min": -284.9850688762507,
+        "certified_lower_bound": -286.05883979407577,
+        "certified_positive": false,
+        "grid_fraction_ordering_holds": 0.9051072497782278,
+        "theta_range_with_negative_dR": [
+          0.15,
+          0.1936
+        ],
+        "smallest_weight_at_which_ordering_can_reverse": 16.997753089690338
+      },
+      "ordering_bolus_vs_8h": {
+        "vertex_min": 0.6049744996429176,
+        "certified_lower_bound": 0.5848465068511732,
+        "certified_positive": true,
+        "grid_fraction_ordering_holds": 1.0,
+        "theta_range_with_negative_dR": null,
+        "smallest_weight_at_which_ordering_can_reverse": null
+      }
+    },
+    "1.5": {
+      "interior_optimum": true,
+      "optimal_dose": 0.3,
+      "minimum_injury": 59.4668878541496,
+      "untreated_injury": 61.15864377080922,
+      "max_reduction_pct": 2.7661763118872362,
+      "near_optimal_10pct": [
+        0.05,
+        0.4
+      ],
+      "net_protective": [
+        0.05,
+        0.3
+      ],
+      "net_protective_contiguous": true,
+      "net_protective_upper_interpolated": 0.3499863517153642,
+      "injury_at_0.5": {
+        "bolus": 100.71087951366935,
+        "infusion_40min": 77.8794063648816,
+        "infusion_8h": 57.98858410471482,
+        "untreated": 61.15864377080922
+      },
+      "bolus_minus_40min": 22.83147314878775,
+      "bolus_minus_8h": 42.72229540895454,
+      "bolus_reduction_by_8h_pct": 42.420735093626,
+      "peak_interneuron_occupancy": {
+        "bolus": 0.5563219626159215,
+        "infusion_40min": 0.4170545407115719,
+        "infusion_8h": 0.09967861284514472
+      },
+      "dose_response": [
+        60.837558199991605,
+        60.53519760094957,
+        60.24882932283853,
+        59.97628213378306,
+        59.71580326336693,
+        59.4668878541496,
+        61.159105688222525,
+        64.94929518540397,
+        70.76331730023051,
+        77.8794063648816,
+        85.57925234140343,
+        93.97273217175763,
+        103.18096743109433,
+        112.70308082914349,
+        122.33593803611916,
+        132.07409341355054,
+        141.97272874273685,
+        151.852088143574,
+        161.63764995608923,
+        171.2845977807416,
+        218.00999718931584,
+        261.9494070797516,
+        342.2909362570339,
+        412.9777796224257,
+        476.5619045057374
+      ],
+      "critical_weight": {
+        "nominal": 62.63951282717561,
+        "median": 65.68838230264011,
+        "min": 22.482297946466783,
+        "max": 219.5149018034989,
+        "frac_triples_with_a_finite_critical_weight": 1.0,
+        "frac_triples_below_assumed": 1.0
+      },
+      "ordering_bolus_vs_40min": {
+        "vertex_min": 0.19980075558765314,
+        "certified_lower_bound": 0.19371124078579863,
+        "certified_positive": true,
+        "grid_fraction_ordering_holds": 1.0,
+        "theta_range_with_negative_dR": null,
+        "smallest_weight_at_which_ordering_can_reverse": null
+      },
+      "ordering_bolus_vs_8h": {
+        "vertex_min": 0.590954036686467,
+        "certified_lower_bound": 0.5848465068511732,
+        "certified_positive": true,
+        "grid_fraction_ordering_holds": 1.0,
+        "theta_range_with_negative_dR": null,
+        "smallest_weight_at_which_ordering_can_reverse": null
+      }
+    },
+    "2": {
+      "interior_optimum": true,
+      "optimal_dose": 0.3,
+      "minimum_injury": 59.46599219563479,
+      "untreated_injury": 61.15864377080922,
+      "max_reduction_pct": 2.767640795825375,
+      "near_optimal_10pct": [
+        0.05,
+        0.45
+      ],
+      "net_protective": [
+        0.05,
+        0.35
+      ],
+      "net_protective_contiguous": true,
+      "net_protective_upper_interpolated": 0.38271841355618813,
+      "injury_at_0.5": {
+        "bolus": 96.61446546980918,
+        "infusion_40min": 70.46039532024527,
+        "infusion_8h": 57.98858410471482,
+        "untreated": 61.15864377080922
+      },
+      "bolus_minus_40min": 26.154070149563907,
+      "bolus_minus_8h": 38.62588136509436,
+      "bolus_reduction_by_8h_pct": 39.97939767846096,
+      "peak_interneuron_occupancy": {
+        "bolus": 0.5563219626159215,
+        "infusion_40min": 0.4170545407115719,
+        "infusion_8h": 0.09967861284514472
+      },
+      "dose_response": [
+        60.837558199991605,
+        60.53519760094957,
+        60.24882932283853,
+        59.97628213378306,
+        59.71580326336693,
+        59.46599219563479,
+        59.90024060619118,
+        61.823321568623776,
+        65.34714285409147,
+        70.46039532024527,
+        76.78876832948129,
+        84.1322296642142,
+        92.50463355011308,
+        101.69928378323391,
+        111.5235892857674,
+        121.8417198041646,
+        132.60166141457705,
+        143.69741010469951,
+        155.03472916083766,
+        166.5359924145335,
+        225.1402112298876,
+        283.31460776618667,
+        394.287703427242,
+        495.587521117468,
+        587.9017914251511
+      ],
+      "critical_weight": {
+        "nominal": 47.4421744427952,
+        "median": 49.625053599402804,
+        "min": 20.81857606899639,
+        "max": 122.84825222526462,
+        "frac_triples_with_a_finite_critical_weight": 1.0,
+        "frac_triples_below_assumed": 1.0
+      },
+      "ordering_bolus_vs_40min": {
+        "vertex_min": 0.1956776711793714,
+        "certified_lower_bound": 0.19371124078579863,
+        "certified_positive": true,
+        "grid_fraction_ordering_holds": 1.0,
+        "theta_range_with_negative_dR": null,
+        "smallest_weight_at_which_ordering_can_reverse": null
+      },
+      "ordering_bolus_vs_8h": {
+        "vertex_min": 0.5868309522781853,
+        "certified_lower_bound": 0.5848465068511732,
+        "certified_positive": true,
+        "grid_fraction_ordering_holds": 1.0,
+        "theta_range_with_negative_dR": null,
+        "smallest_weight_at_which_ordering_can_reverse": null
+      }
+    },
+    "3": {
+      "interior_optimum": true,
+      "optimal_dose": 0.35,
+      "minimum_injury": 59.31070262846296,
+      "untreated_injury": 61.15864377080922,
+      "max_reduction_pct": 3.0215535015318196,
+      "near_optimal_10pct": [
+        0.05,
+        0.5
+      ],
+      "net_protective": [
+        0.05,
+        0.45
+      ],
+      "net_protective_contiguous": true,
+      "net_protective_upper_interpolated": 0.4556310734956519,
+      "injury_at_0.5": {
+        "bolus": 91.49781446997878,
+        "infusion_40min": 63.335639413348346,
+        "infusion_8h": 57.98858410471482,
+        "untreated": 61.15864377080922
+      },
+      "bolus_minus_40min": 28.16217505663043,
+      "bolus_minus_8h": 33.50923036526396,
+      "bolus_reduction_by_8h_pct": 36.62298444981834,
+      "peak_interneuron_occupancy": {
+        "bolus": 0.5563219626159215,
+        "infusion_40min": 0.4170545407115719,
+        "infusion_8h": 0.09967861284514472
+      },
+      "dose_response": [
+        60.837558199991605,
+        60.53519760094957,
+        60.24882932283853,
+        59.97628213378306,
+        59.71580326336693,
+        59.46595872962746,
+        59.31070262846296,
+        59.65020473618975,
+        60.882350801186654,
+        63.335639413348346,
+        67.18734978001021,
+        72.49087230862227,
+        79.26233628187303,
+        87.48421851750606,
+        97.09563609391193,
+        108.00986941498402,
+        120.13444708851173,
+        133.37479701426383,
+        147.63257976133397,
+        162.80950380843717,
+        249.38385415540674,
+        347.34745296447124,
+        555.7902946039844,
+        763.5821780808097,
+        962.3931533160836
+      ],
+      "critical_weight": {
+        "nominal": 25.53393944279553,
+        "median": 26.511838528367946,
+        "min": 15.021866255794368,
+        "max": 37.50537658462275,
+        "frac_triples_with_a_finite_critical_weight": 1.0,
+        "frac_triples_below_assumed": 1.0
+      },
+      "ordering_bolus_vs_40min": {
+        "vertex_min": 0.19406565027453593,
+        "certified_lower_bound": 0.19371124078579863,
+        "certified_positive": true,
+        "grid_fraction_ordering_holds": 1.0,
+        "theta_range_with_negative_dR": null,
+        "smallest_weight_at_which_ordering_can_reverse": null
+      },
+      "ordering_bolus_vs_8h": {
+        "vertex_min": 0.5852189313733498,
+        "certified_lower_bound": 0.5848465068511732,
+        "certified_positive": true,
+        "grid_fraction_ordering_holds": 1.0,
+        "theta_range_with_negative_dR": null,
+        "smallest_weight_at_which_ordering_can_reverse": null
+      }
+    }
+  },
+  "linear_thresholdless": {
+    "largest_weight_with_a_protective_dose": 3.2663978042197135,
+    "at_dose_mg_kg": 0.05,
+    "weight_at_which_lowest_dose_is_protective": 3.2663978042197135,
+    "in_published_units": 5.8714162368505995,
+    "note": "I(D) < I(0) iff Gamma/alpha < (P(0) - P(D) + (beta/alpha) Q(D)) / INT B_int dt.  The toxic rate here is (Gamma/alpha) B_int; 'in published units' rescales it to agree with the published quadratic rate at the reference occupancy with theta = 0.",
+    "weight_by_dose": [
+      3.2663978042197135,
+      3.26020508969718,
+      3.254883960255758,
+      3.250269518489784,
+      3.2462373576336265,
+      3.242690524592319,
+      3.23955247835256,
+      3.236762665922856,
+      3.2342710900545018,
+      3.2320373272768412,
+      3.2300275802634797,
+      3.2282138388787183,
+      3.2265720894407153,
+      3.225082340161018,
+      3.223726936562072,
+      3.222490941554928,
+      3.2213617665414636,
+      3.220327898316093,
+      3.219379646977846,
+      3.218508085109833,
+      3.2150651417114147,
+      3.2126978809826796,
+      3.2097338042511825,
+      3.207910844362806,
+      3.206528211191234
+    ]
+  },
+  "glutamate_gating": {
+    "uncoupled_check_max_abs_difference": 0.0031267741563985874,
+    "fold": {
+      "interior_optimum": true,
+      "optimal_dose": 0.25,
+      "minimum_injury": 59.62673405247709,
+      "untreated_injury": 61.15864377080922,
+      "max_reduction_pct": 2.5048130957137165,
+      "near_optimal_10pct": [
+        0.05,
+        0.35
+      ],
+      "net_protective": [
+        0.05,
+        0.3
+      ],
+      "net_protective_contiguous": true,
+      "net_protective_upper_interpolated": 0.31372074581514886,
+      "injury_at_0.5": {
+        "bolus": 127.52789915448813,
+        "infusion_40min": 89.5682957596115,
+        "infusion_8h": 57.82901860895314,
+        "untreated": 61.15864377080922
+      },
+      "bolus_minus_40min": 37.95960339487662,
+      "bolus_minus_8h": 69.69888054553499,
+      "bolus_reduction_by_8h_pct": 54.653829481736636,
+      "peak_interneuron_occupancy": {
+        "bolus": 0.6075205956133416,
+        "infusion_40min": 0.4815819945237201,
+        "infusion_8h": 0.10741162615753863
+      },
+      "dose_response": [
+        60.831747305805656,
+        60.514780321753086,
+        60.20828548284028,
+        59.91234820991373,
+        59.62673405247709,
+        60.26852283091042,
+        63.51222748039103,
+        69.71655411897328,
+        78.53513433920288,
+        89.5682957596115,
+        102.35832879885582,
+        116.61698204293592,
+        132.10875431165246,
+        148.51356633717307,
+        165.53677582645847,
+        182.98821199846964,
+        200.77359494246875,
+        218.7370495867203,
+        236.7515635734561,
+        254.73209901432716,
+        342.83362572576027,
+        426.2672129870065,
+        577.332366294268,
+        710.3672591414896,
+        831.5764004134145
+      ],
+      "critical_weight": {
+        "nominal": 36.64084115774436,
+        "median": 38.273738929732765,
+        "min": 16.335009424921207,
+        "max": 90.32675373990423,
+        "frac_triples_with_a_finite_critical_weight": 1.0,
+        "frac_triples_below_assumed": 1.0
+      },
+      "ordering_bolus_vs_40min": {
+        "vertex_min": 0.21281803517519438,
+        "certified_lower_bound": 0.21259275727701404,
+        "certified_positive": true,
+        "grid_fraction_ordering_holds": 1.0,
+        "theta_range_with_negative_dR": null,
+        "smallest_weight_at_which_ordering_can_reverse": null
+      },
+      "ordering_bolus_vs_8h": {
+        "vertex_min": 0.5530585920861201,
+        "certified_lower_bound": 0.5473798670117881,
+        "certified_positive": true,
+        "grid_fraction_ordering_holds": 1.0,
+        "theta_range_with_negative_dR": null,
+        "smallest_weight_at_which_ordering_can_reverse": null
+      }
+    },
+    "direct": {
+      "interior_optimum": false,
+      "optimal_dose": 0.05,
+      "minimum_injury": 62.03499923672334,
+      "untreated_injury": 61.15864377080922,
+      "max_reduction_pct": -1.432921680209654,
+      "near_optimal_10pct": [
+        0.05,
+        0.05
+      ],
+      "net_protective": null,
+      "net_protective_contiguous": true,
+      "net_protective_upper_interpolated": null,
+      "injury_at_0.5": {
+        "bolus": 620.8559211713653,
+        "infusion_40min": 755.8538581077283,
+        "infusion_8h": 412.80824192703466,
+        "untreated": 61.15864377080922
+      },
+      "bolus_minus_40min": -134.9979369363631,
+      "bolus_minus_8h": 208.0476792443306,
+      "bolus_reduction_by_8h_pct": 33.509816392152345,
+      "peak_interneuron_occupancy": {
+        "bolus": 0.8968397295467639,
+        "infusion_40min": 0.8540241007808465,
+        "infusion_8h": 0.4770331126419187
+      },
+      "dose_response": [
+        62.03499923672334,
+        119.64372486203206,
+        210.7252331043012,
+        304.07678453398705,
+        391.9647837266028,
+        473.9263519969657,
+        550.25284443816,
+        621.8603007624225,
+        689.9479571562462,
+        755.8538581077283,
+        820.7404599613234,
+        885.4043861507657,
+        950.3354235193287,
+        1015.8156450388237,
+        1081.9922436730944,
+        1148.9244495472155,
+        1216.6160041890032,
+        1285.0347407482398,
+        1354.126881405584,
+        1423.8261899929794,
+        1778.8777756845886,
+        2138.7024711522663,
+        2849.2596870519774,
+        3528.129845282394,
+        4166.854850299912
+      ],
+      "critical_weight": {
+        "nominal": 12.877430032498824,
+        "median": 13.390805639930548,
+        "min": 6.203804373816603,
+        "max": 32.414680081890445,
+        "frac_triples_with_a_finite_critical_weight": 1.0,
+        "frac_triples_below_assumed": 1.0
+      },
+      "ordering_bolus_vs_40min": {
+        "vertex_min": -2582.97713825348,
+        "certified_lower_bound": -2586.645883376387,
+        "certified_positive": false,
+        "grid_fraction_ordering_holds": 0.2659700106085944,
+        "theta_range_with_negative_dR": [
+          0.15,
+          0.45
+        ],
+        "smallest_weight_at_which_ordering_can_reverse": 5.403579313789904
+      },
+      "ordering_bolus_vs_8h": {
+        "vertex_min": -3980.213226626602,
+        "certified_lower_bound": -3985.051410924486,
+        "certified_positive": false,
+        "grid_fraction_ordering_holds": 0.8381797840309011,
+        "theta_range_with_negative_dR": [
+          0.15,
+          0.23435
+        ],
+        "smallest_weight_at_which_ordering_can_reverse": 21.212715155764194
+      }
+    }
+  },
+  "selectivity": {
+    "0": {
+      "interior_optimum": true,
+      "optimal_dose": 0.85,
+      "minimum_injury": 57.08455270700017,
+      "untreated_injury": 61.15864377080922,
+      "max_reduction_pct": 6.66151309547776,
+      "near_optimal_10pct": [
+        0.05,
+        1.0
+      ],
+      "net_protective": [
+        0.05,
+        1.0
+      ],
+      "net_protective_contiguous": true,
+      "net_protective_upper_interpolated": 1.1021246025215976,
+      "injury_at_0.5": {
+        "bolus": 58.82278659944394,
+        "infusion_40min": 58.34054893743134,
+        "infusion_8h": 57.708901505944496,
+        "untreated": 61.15864377080922
+      },
+      "bolus_minus_40min": 0.48223766201259366,
+      "bolus_minus_8h": 1.1138850934994409,
+      "bolus_reduction_by_8h_pct": 1.893628571329823,
+      "peak_interneuron_occupancy": {
+        "bolus": 0.3260207405645419,
+        "infusion_40min": 0.2157199738143267,
+        "infusion_8h": 0.040835281363833374
+      },
+      "dose_response": [
+        60.80509246321424,
+        60.474343507616894,
+        60.16278861949884,
+        59.86761121417116,
+        59.58657533902216,
+        59.31787854366573,
+        59.06004818544446,
+        58.81186778272954,
+        58.57232029755147,
+        58.34054893743134,
+        58.11582416709978,
+        57.89752055451057,
+        57.68509826947583,
+        57.478087788347636,
+        57.27607825615705,
+        57.09479361947488,
+        57.08455270700017,
+        57.27565750781148,
+        57.708565369426324,
+        58.367591876397675,
+        65.20005884688426,
+        77.09042870497116,
+        111.25332366273472,
+        152.85267856215154,
+        197.08304389289785
+      ],
+      "critical_weight": {
+        "nominal": 135.50634251153966,
+        "median": 139.95132098764452,
+        "min": 54.05692610220946,
+        "max": 547.2663274467936,
+        "frac_triples_with_a_finite_critical_weight": 1.0,
+        "frac_triples_below_assumed": 1.0
+      },
+      "ordering_bolus_vs_40min": {
+        "vertex_min": 0.20965801171887977,
+        "certified_lower_bound": 0.20947566772179319,
+        "certified_positive": true,
+        "grid_fraction_ordering_holds": 1.0,
+        "theta_range_with_negative_dR": null,
+        "smallest_weight_at_which_ordering_can_reverse": null
+      },
+      "ordering_bolus_vs_8h": {
+        "vertex_min": 0.6672444126884061,
+        "certified_lower_bound": 0.6670436541853538,
+        "certified_positive": true,
+        "grid_fraction_ordering_holds": 1.0,
+        "theta_range_with_negative_dR": null,
+        "smallest_weight_at_which_ordering_can_reverse": null
+      }
+    },
+    "0.25": {
+      "interior_optimum": true,
+      "optimal_dose": 0.65,
+      "minimum_injury": 57.81044634413729,
+      "untreated_injury": 61.15864377080922,
+      "max_reduction_pct": 5.474610325270182,
+      "near_optimal_10pct": [
+        0.05,
+        0.9
+      ],
+      "net_protective": [
+        0.05,
+        0.85
+      ],
+      "net_protective_contiguous": true,
+      "net_protective_upper_interpolated": 0.8638000380998567,
+      "injury_at_0.5": {
+        "bolus": 60.963671897020916,
+        "infusion_40min": 58.378764806144,
+        "infusion_8h": 57.75743895495667,
+        "untreated": 61.15864377080922
+      },
+      "bolus_minus_40min": 2.584907090876918,
+      "bolus_minus_8h": 3.206232942064247,
+      "bolus_reduction_by_8h_pct": 5.259251685955164,
+      "peak_interneuron_occupancy": {
+        "bolus": 0.380025609102536,
+        "infusion_40min": 0.2586059403977836,
+        "infusion_8h": 0.051221987548627994
+      },
+      "dose_response": [
+        60.810609228472096,
+        60.484810394678455,
+        60.17774000749973,
+        59.88665999778328,
+        59.60939562186915,
+        59.34419356487983,
+        59.08962089340248,
+        58.844492923739146,
+        58.60781947247745,
+        58.378764806144,
+        58.15661825308954,
+        57.94076987852996,
+        57.81044634413729,
+        57.988476868358475,
+        58.536271522580876,
+        59.44596464494855,
+        60.69477457674058,
+        62.37545542237338,
+        64.45811435097377,
+        66.8935588741675,
+        83.15059860521583,
+        105.02231090340146,
+        157.46931120279322,
+        213.97060438647037,
+        270.4059254990268
+      ],
+      "critical_weight": {
+        "nominal": 97.823256162208,
+        "median": 101.52637565582337,
+        "min": 41.73126224236773,
+        "max": 322.1357464392338,
+        "frac_triples_with_a_finite_critical_weight": 1.0,
+        "frac_triples_below_assumed": 1.0
+      },
+      "ordering_bolus_vs_40min": {
+        "vertex_min": 0.2069321149616216,
+        "certified_lower_bound": 0.20674927216718303,
+        "certified_positive": true,
+        "grid_fraction_ordering_holds": 1.0,
+        "theta_range_with_negative_dR": null,
+        "smallest_weight_at_which_ordering_can_reverse": null
+      },
+      "ordering_bolus_vs_8h": {
+        "vertex_min": 0.6547387404888647,
+        "certified_lower_bound": 0.6545375845286839,
+        "certified_positive": true,
+        "grid_fraction_ordering_holds": 1.0,
+        "theta_range_with_negative_dR": null,
+        "smallest_weight_at_which_ordering_can_reverse": null
+      }
+    },
+    "0.5": {
+      "interior_optimum": true,
+      "optimal_dose": 0.5,
+      "minimum_injury": 58.445873398766544,
+      "untreated_injury": 61.15864377080922,
+      "max_reduction_pct": 4.435628726838235,
+      "near_optimal_10pct": [
+        0.05,
+        0.7
+      ],
+      "net_protective": [
+        0.05,
+        0.65
+      ],
+      "net_protective_contiguous": true,
+      "net_protective_upper_interpolated": 0.661496960380183,
+      "injury_at_0.5": {
+        "bolus": 66.81231103985546,
+        "infusion_40min": 58.445873398766544,
+        "infusion_8h": 57.81758437801826,
+        "untreated": 61.15864377080922
+      },
+      "bolus_minus_40min": 8.366437641088915,
+      "bolus_minus_8h": 8.994726661837198,
+      "bolus_reduction_by_8h_pct": 13.462678542090224,
+      "peak_interneuron_occupancy": {
+        "bolus": 0.4368249321809434,
+        "infusion_40min": 0.30638803063006576,
+        "infusion_8h": 0.06399078364459752
+      },
+      "dose_response": [
+        60.81751292031678,
+        60.49783309414411,
+        60.19624900122249,
+        59.9101380861164,
+        59.63741523207497,
+        59.376396600098666,
+        59.12570490702319,
+        58.884199641949934,
+        58.65092631828433,
+        58.445873398766544,
+        58.62934325504825,
+        59.38923899215703,
+        60.71315844069374,
+        62.65056326503041,
+        65.25398281008802,
+        68.42295959758876,
+        72.07037130045835,
+        76.1213485204456,
+        80.54833464647413,
+        85.39517220576222,
+        114.19501622867504,
+        147.60739678553517,
+        219.15451202511773,
+        290.5664541351735,
+        359.4203033923892
+      ],
+      "critical_weight": {
+        "nominal": 74.62618421411727,
+        "median": 77.69258070560984,
+        "min": 32.964771333991976,
+        "max": 213.98256589056848,
+        "frac_triples_with_a_finite_critical_weight": 1.0,
+        "frac_triples_below_assumed": 1.0
+      },
+      "ordering_bolus_vs_40min": {
+        "vertex_min": 0.20348746006497612,
+        "certified_lower_bound": 0.20330404555970366,
+        "certified_positive": true,
+        "grid_fraction_ordering_holds": 1.0,
+        "theta_range_with_negative_dR": null,
+        "smallest_weight_at_which_ordering_can_reverse": null
+      },
+      "ordering_bolus_vs_8h": {
+        "vertex_min": 0.6379994074158609,
+        "certified_lower_bound": 0.6377977841071992,
+        "certified_positive": true,
+        "grid_fraction_ordering_holds": 1.0,
+        "theta_range_with_negative_dR": null,
+        "smallest_weight_at_which_ordering_can_reverse": null
+      }
+    },
+    "0.75": {
+      "interior_optimum": true,
+      "optimal_dose": 0.4,
+      "minimum_injury": 58.98103037018124,
+      "untreated_injury": 61.15864377080922,
+      "max_reduction_pct": 3.560597924291038,
+      "near_optimal_10pct": [
+        0.05,
+        0.55
+      ],
+      "net_protective": [
+        0.05,
+        0.5
+      ],
+      "net_protective_contiguous": true,
+      "net_protective_upper_interpolated": 0.5062891103804277,
+      "injury_at_0.5": {
+        "bolus": 78.08469397653488,
+        "infusion_40min": 60.863918958183355,
+        "infusion_8h": 57.89278847400456,
+        "untreated": 61.15864377080922
+      },
+      "bolus_minus_40min": 17.220775018351524,
+      "bolus_minus_8h": 20.191905502530318,
+      "bolus_reduction_by_8h_pct": 25.85898013328727,
+      "peak_interneuron_occupancy": {
+        "bolus": 0.4957291435320209,
+        "infusion_40min": 0.3591117218992025,
+        "infusion_8h": 0.07979797438111753
+      },
+      "dose_response": [
+        60.82625182318318,
+        60.514201756008774,
+        60.21937533097365,
+        59.93932509474926,
+        59.672098113839375,
+        59.41611191141539,
+        59.170066791451525,
+        58.98103037018124,
+        59.45411009170792,
+        60.863918958183355,
+        63.2070549090412,
+        66.61132850662875,
+        70.89253265923871,
+        75.88205902283053,
+        81.4811125716491,
+        87.73953573826476,
+        94.56651688317072,
+        101.85758057127151,
+        109.52432085076087,
+        117.49469395048965,
+        160.72772160768608,
+        206.34605104619166,
+        297.2460928807146,
+        383.84988598336116,
+        464.4805525375907
+      ],
+      "critical_weight": {
+        "nominal": 58.792689350327514,
+        "median": 61.33572718219348,
+        "min": 26.264790770590622,
+        "max": 157.8066208565834,
+        "frac_triples_with_a_finite_critical_weight": 1.0,
+        "frac_triples_below_assumed": 1.0
+      },
+      "ordering_bolus_vs_40min": {
+        "vertex_min": 0.19944920882361541,
+        "certified_lower_bound": 0.19901294010194573,
+        "certified_positive": true,
+        "grid_fraction_ordering_holds": 1.0,
+        "theta_range_with_negative_dR": null,
+        "smallest_weight_at_which_ordering_can_reverse": null
+      },
+      "ordering_bolus_vs_8h": {
+        "vertex_min": 0.6157877406006662,
+        "certified_lower_bound": 0.615333365132988,
+        "certified_positive": true,
+        "grid_fraction_ordering_holds": 1.0,
+        "theta_range_with_negative_dR": null,
+        "smallest_weight_at_which_ordering_can_reverse": null
+      }
+    },
+    "1": {
+      "interior_optimum": true,
+      "optimal_dose": 0.3,
+      "minimum_injury": 59.46599219563479,
+      "untreated_injury": 61.15864377080922,
+      "max_reduction_pct": 2.767640795825375,
+      "near_optimal_10pct": [
+        0.05,
+        0.45
+      ],
+      "net_protective": [
+        0.05,
+        0.35
+      ],
+      "net_protective_contiguous": true,
+      "net_protective_upper_interpolated": 0.38271841355618813,
+      "injury_at_0.5": {
+        "bolus": 96.61446546980918,
+        "infusion_40min": 70.46039532024527,
+        "infusion_8h": 57.98858410471482,
+        "untreated": 61.15864377080922
+      },
+      "bolus_minus_40min": 26.154070149563907,
+      "bolus_minus_8h": 38.62588136509436,
+      "bolus_reduction_by_8h_pct": 39.97939767846096,
+      "peak_interneuron_occupancy": {
+        "bolus": 0.5563219626159215,
+        "infusion_40min": 0.4170545407115719,
+        "infusion_8h": 0.09967861284514472
+      },
+      "dose_response": [
+        60.837558199991605,
+        60.53519760094957,
+        60.24882932283853,
+        59.97628213378306,
+        59.71580326336693,
+        59.46599219563479,
+        59.90024060619118,
+        61.823321568623776,
+        65.34714285409147,
+        70.46039532024527,
+        76.78876832948129,
+        84.1322296642142,
+        92.50463355011308,
+        101.69928378323391,
+        111.5235892857674,
+        121.8417198041646,
+        132.60166141457705,
+        143.69741010469951,
+        155.03472916083766,
+        166.5359924145335,
+        225.1402112298876,
+        283.31460776618667,
+        394.287703427242,
+        495.587521117468,
+        587.9017914251511
+      ],
+      "critical_weight": {
+        "nominal": 47.4421744427952,
+        "median": 49.625053599402804,
+        "min": 20.81857606899639,
+        "max": 122.84825222526462,
+        "frac_triples_with_a_finite_critical_weight": 1.0,
+        "frac_triples_below_assumed": 1.0
+      },
+      "ordering_bolus_vs_40min": {
+        "vertex_min": 0.1956776711793714,
+        "certified_lower_bound": 0.19371124078579863,
+        "certified_positive": true,
+        "grid_fraction_ordering_holds": 1.0,
+        "theta_range_with_negative_dR": null,
+        "smallest_weight_at_which_ordering_can_reverse": null
+      },
+      "ordering_bolus_vs_8h": {
+        "vertex_min": 0.5868309522781853,
+        "certified_lower_bound": 0.5848465068511732,
+        "certified_positive": true,
+        "grid_fraction_ordering_holds": 1.0,
+        "theta_range_with_negative_dR": null,
+        "smallest_weight_at_which_ordering_can_reverse": null
+      }
+    }
+  },
+  "protective_law": {
+    "exponential": {
+      "interior_optimum": true,
+      "optimal_dose": 0.3,
+      "minimum_injury": 59.484555884746975,
+      "untreated_injury": 61.15864377080922,
+      "max_reduction_pct": 2.7372874590480722,
+      "near_optimal_10pct": [
+        0.05,
+        0.45
+      ],
+      "net_protective": [
+        0.05,
+        0.35
+      ],
+      "net_protective_contiguous": true,
+      "net_protective_upper_interpolated": 0.38202244648417616,
+      "injury_at_0.5": {
+        "bolus": 96.65084673818961,
+        "infusion_40min": 70.49960914592562,
+        "infusion_8h": 58.007932111098555,
+        "untreated": 61.15864377080922
+      },
+      "bolus_minus_40min": 26.151237592263996,
+      "bolus_minus_8h": 38.64291462709106,
+      "bolus_reduction_by_8h_pct": 39.981972151540496,
+      "peak_interneuron_occupancy": {
+        "bolus": 0.5563219626159215,
+        "infusion_40min": 0.4170545407115719,
+        "infusion_8h": 0.09967861284514472
+      },
+      "dose_response": [
+        60.838346739108104,
+        60.53806796091113,
+        60.254736897018546,
+        59.98593346903664,
+        59.72971966826327,
+        59.484555884746975,
+        59.92372862099963,
+        61.851930999946255,
+        65.38100977934369,
+        70.49960914592562,
+        76.8333827309613,
+        84.18227098671228,
+        92.56010728971316,
+        101.76017961449067,
+        111.58988496967216,
+        121.91338423532724,
+        132.67865701457995,
+        143.77969467595057,
+        155.12225735402083,
+        166.62871686663829,
+        225.25818814556288,
+        283.4566841963319,
+        394.47518663098583,
+        495.817745254399,
+        588.1729788313029
+      ],
+      "critical_weight": {
+        "nominal": 46.38916732277082,
+        "median": 48.12285797857724,
+        "min": 20.291482809929306,
+        "max": 119.6975610270522,
+        "frac_triples_with_a_finite_critical_weight": 1.0,
+        "frac_triples_below_assumed": 1.0
+      },
+      "ordering_bolus_vs_40min": {
+        "vertex_min": 0.19509744346699937,
+        "certified_lower_bound": 0.19313101307340533,
+        "certified_positive": true,
+        "grid_fraction_ordering_holds": 1.0,
+        "theta_range_with_negative_dR": null,
+        "smallest_weight_at_which_ordering_can_reverse": null
+      },
+      "ordering_bolus_vs_8h": {
+        "vertex_min": 0.6021287973580942,
+        "certified_lower_bound": 0.6001443519310752,
+        "certified_positive": true,
+        "grid_fraction_ordering_holds": 1.0,
+        "theta_range_with_negative_dR": null,
+        "smallest_weight_at_which_ordering_can_reverse": null
+      }
+    }
+  },
+  "time_grid": {
+    "1": {
+      "interior_optimum": true,
+      "optimal_dose": 0.3,
+      "minimum_injury": 59.46599219563479,
+      "untreated_injury": 61.15864377080922,
+      "max_reduction_pct": 2.767640795825375,
+      "near_optimal_10pct": [
+        0.05,
+        0.45
+      ],
+      "net_protective": [
+        0.05,
+        0.35
+      ],
+      "net_protective_contiguous": true,
+      "net_protective_upper_interpolated": 0.38271841355618813,
+      "injury_at_0.5": {
+        "bolus": 96.61446546980918,
+        "infusion_40min": 70.46039532024527,
+        "infusion_8h": 57.98858410471482,
+        "untreated": 61.15864377080922
+      },
+      "bolus_minus_40min": 26.154070149563907,
+      "bolus_minus_8h": 38.62588136509436,
+      "bolus_reduction_by_8h_pct": 39.97939767846096,
+      "peak_interneuron_occupancy": {
+        "bolus": 0.5563219626159215,
+        "infusion_40min": 0.4170545407115719,
+        "infusion_8h": 0.09967861284514472
+      },
+      "dose_response": [
+        60.837558199991605,
+        60.53519760094957,
+        60.24882932283853,
+        59.97628213378306,
+        59.71580326336693,
+        59.46599219563479,
+        59.90024060619118,
+        61.823321568623776,
+        65.34714285409147,
+        70.46039532024527,
+        76.78876832948129,
+        84.1322296642142,
+        92.50463355011308,
+        101.69928378323391,
+        111.5235892857674,
+        121.8417198041646,
+        132.60166141457705,
+        143.69741010469951,
+        155.03472916083766,
+        166.5359924145335,
+        225.1402112298876,
+        283.31460776618667,
+        394.287703427242,
+        495.587521117468,
+        587.9017914251511
+      ],
+      "critical_weight": {
+        "nominal": 47.4421744427952,
+        "median": 49.625053599402804,
+        "min": 20.81857606899639,
+        "max": 122.84825222526462,
+        "frac_triples_with_a_finite_critical_weight": 1.0,
+        "frac_triples_below_assumed": 1.0
+      },
+      "ordering_bolus_vs_40min": {
+        "vertex_min": 0.1956776711793714,
+        "certified_lower_bound": 0.19371124078579863,
+        "certified_positive": true,
+        "grid_fraction_ordering_holds": 1.0,
+        "theta_range_with_negative_dR": null,
+        "smallest_weight_at_which_ordering_can_reverse": null
+      },
+      "ordering_bolus_vs_8h": {
+        "vertex_min": 0.5868309522781853,
+        "certified_lower_bound": 0.5848465068511732,
+        "certified_positive": true,
+        "grid_fraction_ordering_holds": 1.0,
+        "theta_range_with_negative_dR": null,
+        "smallest_weight_at_which_ordering_can_reverse": null
+      },
+      "n_points": 200
+    },
+    "2": {
+      "interior_optimum": true,
+      "optimal_dose": 0.3,
+      "minimum_injury": 59.47598073714888,
+      "untreated_injury": 61.15966069467479,
+      "max_reduction_pct": 2.7529256022712203,
+      "near_optimal_10pct": [
+        0.05,
+        0.4
+      ],
+      "net_protective": [
+        0.05,
+        0.35
+      ],
+      "net_protective_contiguous": true,
+      "net_protective_upper_interpolated": 0.3819319795814557,
+      "injury_at_0.5": {
+        "bolus": 97.64250295850027,
+        "infusion_40min": 70.49675429752857,
+        "infusion_8h": 57.98941925405577,
+        "untreated": 61.15966069467479
+      },
+      "bolus_minus_40min": 27.145748660971705,
+      "bolus_minus_8h": 39.653083704444505,
+      "bolus_reduction_by_8h_pct": 40.61047443785596,
+      "peak_interneuron_occupancy": {
+        "bolus": 0.5616568085250052,
+        "infusion_40min": 0.4256169693173071,
+        "infusion_8h": 0.09967871184124047
+      },
+      "dose_response": [
+        60.83855467670082,
+        60.53619169112923,
+        60.24983198141729,
+        59.977299247863975,
+        59.71683710080596,
+        59.47598073714888,
+        59.91063495393849,
+        61.866394911679514,
+        65.44446310097875,
+        70.49675429752857,
+        76.87026221385388,
+        84.31984144680717,
+        92.71994141740043,
+        101.8848780377808,
+        111.67417820978731,
+        121.94453812163115,
+        132.64377850142114,
+        143.67880645799693,
+        154.97847210352842,
+        166.4796853325951,
+        225.3000994133297,
+        283.838563156673,
+        394.95315796613585,
+        495.8673843079458,
+        587.4849352939788
+      ],
+      "critical_weight": {
+        "nominal": 47.532170706712336,
+        "median": 49.72454382280842,
+        "min": 20.909232097951545,
+        "max": 122.6686990253826,
+        "frac_triples_with_a_finite_critical_weight": 1.0,
+        "frac_triples_below_assumed": 1.0
+      },
+      "n_points": 399
+    },
+    "4": {
+      "interior_optimum": true,
+      "optimal_dose": 0.3,
+      "minimum_injury": 59.47875719563501,
+      "untreated_injury": 61.15991515661235,
+      "max_reduction_pct": 2.748790538169309,
+      "near_optimal_10pct": [
+        0.05,
+        0.4
+      ],
+      "net_protective": [
+        0.05,
+        0.35
+      ],
+      "net_protective_contiguous": true,
+      "net_protective_upper_interpolated": 0.38132849117579404,
+      "injury_at_0.5": {
+        "bolus": 97.25903539477156,
+        "infusion_40min": 70.5550976224643,
+        "infusion_8h": 57.98969793259639,
+        "untreated": 61.15991515661235
+      },
+      "bolus_minus_40min": 26.703937772307256,
+      "bolus_minus_8h": 39.269337462175166,
+      "bolus_reduction_by_8h_pct": 40.376030157796734,
+      "peak_interneuron_occupancy": {
+        "bolus": 0.563756511319631,
+        "infusion_40min": 0.42662792604133437,
+        "infusion_8h": 0.09974877076312204
+      },
+      "dose_response": [
+        60.838805279260875,
+        60.536455606608286,
+        60.2501216065488,
+        59.97762279970143,
+        59.71720034340669,
+        59.47875719563501,
+        59.9274509969295,
+        61.89445309857414,
+        65.48023848090602,
+        70.5550976224643,
+        76.92683865643305,
+        84.40022862373438,
+        92.79967318511001,
+        101.96040075524931,
+        111.75286947701468,
+        122.04883040075336,
+        132.75874753689064,
+        143.79789109706007,
+        155.08891949479428,
+        166.5670876005198,
+        225.37308787392197,
+        283.98875438688475,
+        395.0116286505473,
+        495.6972946912614,
+        587.2374312814568
+      ],
+      "critical_weight": {
+        "nominal": 47.55931236546981,
+        "median": 49.75017755320035,
+        "min": 20.9089954231255,
+        "max": 122.60297685835361,
+        "frac_triples_with_a_finite_critical_weight": 1.0,
+        "frac_triples_below_assumed": 1.0
+      },
+      "n_points": 797
+    },
+    "8": {
+      "interior_optimum": true,
+      "optimal_dose": 0.3,
+      "minimum_injury": 59.47975605560541,
+      "untreated_injury": 61.15997878654939,
+      "max_reduction_pct": 2.747258524742171,
+      "near_optimal_10pct": [
+        0.05,
+        0.4
+      ],
+      "net_protective": [
+        0.05,
+        0.35
+      ],
+      "net_protective_contiguous": true,
+      "net_protective_upper_interpolated": 0.38110048468984686,
+      "injury_at_0.5": {
+        "bolus": 97.45755791846996,
+        "infusion_40min": 70.57471203598152,
+        "infusion_8h": 57.98976248983371,
+        "untreated": 61.15997878654939
+      },
+      "bolus_minus_40min": 26.88284588248844,
+      "bolus_minus_8h": 39.46779542863625,
+      "bolus_reduction_by_8h_pct": 40.49741884734462,
+      "peak_interneuron_occupancy": {
+        "bolus": 0.5644394668550489,
+        "infusion_40min": 0.427440836666349,
+        "infusion_8h": 0.09977651206644617
+      },
+      "dose_response": [
+        60.83886976662401,
+        60.53652834419176,
+        60.25020744015562,
+        59.97772535051275,
+        59.7173219994222,
+        59.47975605560541,
+        59.93326332539534,
+        61.905443941529796,
+        65.49629372294037,
+        70.57471203598152,
+        76.95030780176266,
+        84.42849648310836,
+        92.82931045217185,
+        101.9941905546093,
+        111.78575315373857,
+        122.08678325746658,
+        132.79841289958563,
+        143.83401174209507,
+        155.1249826994463,
+        166.60795033617887,
+        225.40479811469453,
+        284.03101857894524,
+        395.0229400261797,
+        495.72512624388037,
+        587.2156464816346
+      ],
+      "critical_weight": {
+        "nominal": 47.56129492534965,
+        "median": 49.752478864496,
+        "min": 20.90946819164874,
+        "max": 122.60017779545471,
+        "frac_triples_with_a_finite_critical_weight": 1.0,
+        "frac_triples_below_assumed": 1.0
+      },
+      "n_points": 1593
+    },
+    "16": {
+      "interior_optimum": true,
+      "optimal_dose": 0.3,
+      "minimum_injury": 59.480036076562385,
+      "untreated_injury": 61.15999469493868,
+      "max_reduction_pct": 2.7468259713817837,
+      "near_optimal_10pct": [
+        0.05,
+        0.4
+      ],
+      "net_protective": [
+        0.05,
+        0.35
+      ],
+      "net_protective_contiguous": true,
+      "net_protective_upper_interpolated": 0.3810306584197148,
+      "injury_at_0.5": {
+        "bolus": 97.51048222997342,
+        "infusion_40min": 70.5811644966243,
+        "infusion_8h": 57.98977888226309,
+        "untreated": 61.15999469493868
+      },
+      "bolus_minus_40min": 26.929317733349123,
+      "bolus_minus_8h": 39.52070334771033,
+      "bolus_reduction_by_8h_pct": 40.52969736576915,
+      "peak_interneuron_occupancy": {
+        "bolus": 0.5647552494505998,
+        "infusion_40min": 0.4277519059933367,
+        "infusion_8h": 0.09977911932935808
+      },
+      "dose_response": [
+        60.838886372017406,
+        60.53654791131149,
+        60.250231495550274,
+        59.977754917151074,
+        59.71735779455592,
+        59.480036076562385,
+        59.934992484280315,
+        61.90885039294796,
+        65.50121364107625,
+        70.5811644966243,
+        76.958077281898,
+        84.43723263117059,
+        92.83904588732798,
+        102.00480415422922,
+        111.79731467731432,
+        122.09921166411858,
+        132.81079518262933,
+        143.84753147650727,
+        155.13800405976247,
+        166.62195431261193,
+        225.41819401500317,
+        284.04340662907384,
+        395.02989038762,
+        495.72841634313914,
+        587.2168179284095
+      ],
+      "critical_weight": {
+        "nominal": 47.56107400366393,
+        "median": 49.7521316024747,
+        "min": 20.909671900604817,
+        "max": 122.60085155452254,
+        "frac_triples_with_a_finite_critical_weight": 1.0,
+        "frac_triples_below_assumed": 1.0
+      },
+      "ordering_bolus_vs_40min": {
+        "vertex_min": 0.16657545483135722,
+        "certified_lower_bound": 0.16462048766975637,
+        "certified_positive": true,
+        "grid_fraction_ordering_holds": 1.0,
+        "theta_range_with_negative_dR": null,
+        "smallest_weight_at_which_ordering_can_reverse": null
+      },
+      "ordering_bolus_vs_8h": {
+        "vertex_min": 0.5582264077519368,
+        "certified_lower_bound": 0.5562533935034856,
+        "certified_positive": true,
+        "grid_fraction_ordering_holds": 1.0,
+        "theta_range_with_negative_dR": null,
+        "smallest_weight_at_which_ordering_can_reverse": null
+      },
+      "n_points": 3185
+    }
+  }
+}

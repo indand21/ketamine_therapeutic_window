@@ -1,0 +1,57 @@
+{
+  "unknowns": [
+    "y0",
+    "s*alpha",
+    "s*beta",
+    "s*Gamma",
+    "theta",
+    "kappa"
+  ],
+  "assumption": "a readout affine in modeled injury; no such readout is established",
+  "psychotomimetic_burden": {
+    "d_psi_d_theta": 0.0,
+    "d_psi_d_Gamma": 0.0,
+    "reason": "Eq. (11) is a function of brain concentration only; theta and Gamma do not appear in it"
+  },
+  "designs": {
+    "Trial-like": {
+      "arms": [
+        "Placebo",
+        "Bolus 0.5 mg/kg",
+        "Bolus 1.0 mg/kg"
+      ],
+      "n_arms": 3,
+      "n_arms_with_supra_threshold_exposure": 2,
+      "n_unknowns": 6,
+      "rank": 3,
+      "identifiable_from_arm_means": false,
+      "singular_values_scaled": [
+        3.0806559898364028,
+        1.1266483305414245,
+        0.21690011473806095
+      ]
+    },
+    "Proposed": {
+      "arms": [
+        "Placebo",
+        "Bolus 0.5 mg/kg",
+        "Infusion 0.5 mg/kg over 4 h",
+        "Infusion 1.0 mg/kg over 4 h",
+        "Bolus 1.0 mg/kg"
+      ],
+      "n_arms": 5,
+      "n_arms_with_supra_threshold_exposure": 2,
+      "n_unknowns": 6,
+      "rank": 5,
+      "identifiable_from_arm_means": false,
+      "singular_values_scaled": [
+        3.691664488125086,
+        1.1833852411234924,
+        0.91487689264935,
+        0.0957486772539253,
+        0.005772622686207052
+      ]
+    }
+  },
+  "minimum_arms_for_arm_mean_identification": 6
+}
