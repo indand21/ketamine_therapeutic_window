@@ -144,10 +144,16 @@ def summarise(pre_dose, pre_bolus, pre_8h, pre_none, n_exp=2.0, b_ref=None,
                       for j in range(len(tg))] for i in range(len(kg))])
     ik = int(np.argmin(np.abs(kg - NOM["kappa"])))
     it = int(np.argmin(np.abs(tg - NOM["theta"])))
-    c_nom = float(cert.critical_weight(Pg[:, ik], Qg[:, ik], Rg[:, it], A_NOM)[0][0])
+    lo, hi, half_line = cert.critical_weight_set(Pg[:, ik], Qg[:, ik], Rg[:, it],
+                                                 A_NOM)
+    c_nom = lo if lo is not None else float("inf")
     finite = crit[np.isfinite(crit)]
     out["critical_weight"] = {
         "nominal": c_nom if np.isfinite(c_nom) else None,
+        "upper_end": hi,
+        "half_line": half_line,
+        "interior_optimum_at_the_assumed_weight": bool(out["interior_optimum"]),
+        "toxic_injury_at_the_lowest_dose": float(Rg[0, it]),
         "median": float(np.median(finite)) if finite.size else None,
         "min": float(finite.min()) if finite.size else None,
         "max": float(finite.max()) if finite.size else None,
@@ -181,6 +187,8 @@ def headline(tag, s):
           f"opt {s['optimal_dose']:.2f}  protective {s['net_protective']}  "
           f"bolus-40min {s['bolus_minus_40min']:+7.2f}  bolus-8h {s['bolus_minus_8h']:+7.2f}  "
           f"crit {cw['nominal'] if cw['nominal'] is None else round(cw['nominal'], 1)}"
+          + ("" if cw.get("half_line", True) else
+             f" to {cw['upper_end']:.0f} (an interval, not a half-line)")
           + ("" if c40 is None else
              f"  certified 40min {c40['certified_positive']} "
              f"({100 * c40['grid_fraction_ordering_holds']:.1f}% of grid), "

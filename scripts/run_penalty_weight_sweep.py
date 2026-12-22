@@ -115,10 +115,14 @@ def main():
 
     out = {
         "published_fit": pub,
-        "note": ("The evaluation curves selected the penalty weight.  No model "
-                 "parameter was estimated from them, but they are not a "
-                 "validation set: the reported evaluation error is the minimum "
-                 "over the candidate weights and is optimistic by construction."),
+        "note": ("The evaluation curves were used to select the penalty weight, "
+                 "so they are a tuning set and not an independent validation "
+                 "set, although no model parameter was ever estimated from "
+                 "them.  The selection as stated does not reproduce: on median "
+                 "absolute error the chosen weight of 1 is the worst of the "
+                 "candidates, not the best.  The choice now rests on the prior "
+                 "scaling alone, a weight of 1 being the value at which each "
+                 "penalty carries exactly its published standard deviation."),
         "chosen_weight": CHOSEN,
         "candidate_weights": [r["penalty_weight"] for r in candidates],
         "rows": rows,

@@ -1,4 +1,14 @@
 {
+  "half_line_hypothesis": {
+    "statement": "Proposition 3 gives a half-line provided the lowest dose contributes no toxic injury, R(D_1) = 0; otherwise a large enough weight moves the minimiser onto the lowest dose and the set is bounded above",
+    "R_at_lowest_dose": {
+      "0.15": 0.0,
+      "0.45": 0.0
+    },
+    "holds": true,
+    "peak_interneuron_occupancy_at_lowest_dose": 0.06676440905299699,
+    "lowest_threshold_in_the_box": 0.15
+  },
   "box": {
     "kappa": [
       2.0,
@@ -18376,6 +18386,7 @@
     "minimiser_never_at_lowest_dose": true,
     "nominal": {
       "critical_weight": 47.4421744427952,
+      "interior_optimum_at_any_weight": true,
       "interior_minimum_weight": 30.33367200463701,
       "assumed_weight": 2500.0,
       "fold_margin": 52.69572968276251,
@@ -35547,6 +35558,7 @@
       "minimiser_never_at_lowest_dose": true,
       "nominal": {
         "critical_weight": 47.5612163676896,
+        "interior_optimum_at_any_weight": true,
         "interior_minimum_weight": 30.594206804453048,
         "assumed_weight": 2500.0,
         "fold_margin": 52.56383648123765,

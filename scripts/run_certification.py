@@ -64,6 +64,8 @@ from src.l2_occupancy import simulate_occupancy, DEFAULT_L2_PARAMS  # noqa: E402
 from src.l3a_sd import DEFAULT_SD_PARAMS  # noqa: E402
 from src.l3b_nrhypo import DEFAULT_NRHYPPO_PARAMS  # noqa: E402
 
+classify = ident.classify
+
 RESULTS = Path("results")
 
 WEIGHT = ident.WEIGHT
@@ -298,7 +300,8 @@ def critical_weight(P, Q, R_, a):
 
     P, Q, R_ are arrays over the dose grid; a may be a scalar or an array.
     Returns (b_crit, b_interior, first_dose_ok):
-      b_crit      smallest b beyond which ident.classify is true
+      b_crit      smallest b beyond which ident.classify is true, or infinity
+                  where no b makes it true
       b_interior  smallest b at which the minimiser leaves the top dose
       first_dose_ok  True if the minimiser is never the lowest dose
     """
@@ -325,7 +328,49 @@ def critical_weight(P, Q, R_, a):
     same_r = np.isclose(R_[1:], R_[0], rtol=0.0, atol=0.0)
     first_ok = np.any(same_r[None, :] & (A[:, 1:] < A[:, :1]), axis=1)
 
-    return np.maximum(b_rise, b_int), b_int, first_ok
+    b_crit = np.maximum(b_rise, b_int)
+
+    # The derivation assumes the minimiser leaves the top dose as b grows; it says
+    # nothing about a curve whose minimum sits at the *lowest* dose for every b,
+    # which happens when the protective limb is monotone.  Rather than return a
+    # number that no weight realises, each candidate is checked against the
+    # classification it is supposed to switch, and set to infinity where it does
+    # not: "no interior optimum at any toxic weight".
+    for i, bc in enumerate(b_crit):
+        if not np.isfinite(bc):
+            continue
+        ok, _ = classify(P - a[i] * Q + bc * (1.0 + 1e-6) * R_, DOSES)
+        if not ok:
+            b_crit[i] = np.inf
+
+    return b_crit, b_int, first_ok
+
+
+def critical_weight_set(P, Q, R_, a, grid=None):
+    """The set of toxic weights giving an interior optimum, without assuming a half-line.
+
+    Proposition 3 needs the lowest dose to contribute no toxic injury, R(D_1) = 0,
+    which is what stops the minimiser sliding down to it as b grows.  That holds
+    throughout the published box, where interneuron occupancy at 0.05 mg/kg is
+    below every threshold in the grid, but it fails in variants that saturate
+    occupancy.  This routine does not assume it: it returns
+
+        (lower, upper, half_line)
+
+    with upper None when the set is a half-line, so a caller can tell the two
+    cases apart and report the second honestly.
+    """
+    grid = ident.GAMMA_RATIO_GRID if grid is None else grid
+    half_line = bool(R_[0] == 0.0)
+    lo = float(critical_weight(P, Q, R_, a)[0][0])
+    if half_line or not np.isfinite(lo):
+        return (lo if np.isfinite(lo) else None), None, half_line
+    base = P - a * Q
+    ok = np.array([classify(base + float(b) * R_, DOSES)[0] for b in grid])
+    if not ok.any():
+        return None, None, half_line
+    hi = float(grid[np.where(ok)[0][-1]])
+    return lo, (hi if not ok[-1] else None), half_line
 
 
 def critical_weight_range_in_a(P, Q, R_, a_box):
@@ -405,6 +450,7 @@ def window_analysis(pre_dose, label):
     b_nom = ident.NOMINAL["gamma"] * ident.NOMINAL["g_gain"] / ident.NOMINAL["alpha"]
     c_nom, bi_nom, _ = critical_weight(Pg[:, ik], Qg[:, ik], Rg[:, it], a_nom)
     c_nom, bi_nom = float(c_nom[0]), float(bi_nom[0])
+    c_nom_finite = bool(np.isfinite(c_nom))
 
     # What the critical weight means in the model's own units: the toxic injury
     # it assigns to the highest dose, relative to the untreated injury.
@@ -435,13 +481,16 @@ def window_analysis(pre_dose, label):
         "n_classification_checks": int(3 * len(kg) * len(tg)),
         "minimiser_never_at_lowest_dose": bool(first_ok.all()),
         "nominal": {
-            "critical_weight": c_nom,
+            "critical_weight": c_nom if c_nom_finite else None,
+            "interior_optimum_at_any_weight": c_nom_finite,
             "interior_minimum_weight": bi_nom,
             "assumed_weight": b_nom,
-            "fold_margin": b_nom / c_nom,
+            "fold_margin": b_nom / c_nom if c_nom_finite else None,
             "untreated_injury_per_alpha": P0,
-            "toxic_injury_at_top_dose_at_critical_weight": tox_top_at_crit,
-            "as_fraction_of_untreated": tox_top_at_crit / P0,
+            "toxic_injury_at_top_dose_at_critical_weight":
+                tox_top_at_crit if c_nom_finite else None,
+            "as_fraction_of_untreated":
+                tox_top_at_crit / P0 if c_nom_finite else None,
             "toxic_injury_at_top_dose_at_assumed_weight": tox_top_at_nom,
             "assumed_as_multiple_of_untreated": tox_top_at_nom / P0,
             "top_dose_mg_kg": float(DOSES[-1]),
@@ -594,7 +643,23 @@ def main():
           f"range {window_f['on_published_grid']['min']:.1f} to "
           f"{window_f['on_published_grid']['max']:.1f}")
 
+    # The hypothesis Proposition 3 needs: no toxic injury at the lowest dose.
+    r_low = {float(th): float(R(pre_dose[0], th)[0]) for th in (THETA[0], THETA[1])}
+    print(f"  toxic integral at the lowest dose, at both ends of the theta range: "
+          f"{r_low}")
+
     out = {
+        "half_line_hypothesis": {
+            "statement": ("Proposition 3 gives a half-line provided the lowest "
+                          "dose contributes no toxic injury, R(D_1) = 0; "
+                          "otherwise a large enough weight moves the minimiser "
+                          "onto the lowest dose and the set is bounded above"),
+            "R_at_lowest_dose": r_low,
+            "holds": all(v == 0.0 for v in r_low.values()),
+            "peak_interneuron_occupancy_at_lowest_dose":
+                float(np.max(pre_dose[0]["B_int"])),
+            "lowest_threshold_in_the_box": THETA[0],
+        },
         "box": {"kappa": list(KAPPA), "theta": list(THETA),
                 "beta_over_alpha": list(A_BOX), "Gamma_over_alpha": list(B_BOX)},
         "time_grid": {"T_end_h": T_END, "n_points": ident.N_POINTS},

@@ -253,3 +253,36 @@ def test_interaction_share_is_one_minus_sum_of_first_order():
     assert wrong == pytest.approx(0.91, abs=0.01)
     assert right == pytest.approx(0.79, abs=0.01)
 
+
+def test_half_line_hypothesis_holds_in_the_published_model():
+    """Proposition 3 needs R(D_1) = 0, and the manuscript asserts it holds here.
+
+    If the lowest dose ever starts contributing toxic injury -- a wider theta
+    range, a lower dose grid, a change to the occupancy layer -- the set of
+    toxic weights giving an interior optimum stops being a half-line and the
+    closed form returns only its lower end.
+    """
+    cert = load_script("run_certification")
+    pre_low = cert.trajectory(cert.infusion(float(cert.DOSES[0])))
+    for theta in (cert.THETA[0], cert.THETA[1]):
+        assert float(cert.R(pre_low, theta)[0]) == 0.0
+    assert float(np.max(pre_low["B_int"])) < cert.THETA[0]
+
+
+def test_closed_form_reports_an_interval_when_the_hypothesis_fails():
+    """A toxic integral that is positive at the lowest dose bounds the set above.
+
+    Built by hand rather than by running a variant, so the test is fast and
+    states the mathematics directly.
+    """
+    cert = load_script("run_certification")
+    doses = cert.DOSES
+    # A protective limb that falls, a toxic integral that is positive everywhere
+    # and grows with dose: large weights push the minimiser onto the lowest dose.
+    P = np.linspace(10.0, 1.0, len(doses))
+    Q = np.zeros_like(P)
+    R = 0.5 + np.linspace(0.0, 4.0, len(doses)) ** 2
+    lo, hi, half_line = cert.critical_weight_set(P, Q, R, 0.0)
+    assert half_line is False
+    assert hi is not None and lo is not None and lo < hi
+
